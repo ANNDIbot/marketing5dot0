@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>营销5.0 · 第十一章：增强型营销</title>
+<link href="https://fonts.googleapis.com/css2?family=ZCOOL+XiaoWei&family=Noto+Serif+SC:wght@400;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>:root{--bg:#faf8f4;--text:#1a1814;--text-soft:#5a5550;--accent:#c8502a;--accent2:#2a6bc8;--accent3:#2a8c5a;--hl-y:#fff3b0;--hl-b:#d4eaff;--hl-g:#d4f5e2;--hl-o:#ffe0cc;--sidebar-w:260px;--reading-w:720px;--line-h:2.1;--font-size:20px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Noto Serif SC',Georgia,serif;background:var(--bg);color:var(--text);font-size:var(--font-size);line-height:var(--line-h)}
+#sidebar{position:fixed;left:0;top:0;bottom:0;width:var(--sidebar-w);background:#1a1814;color:#e8e4dc;display:flex;flex-direction:column;z-index:100;overflow:hidden}
+#sidebar-header{padding:28px 20px 20px;border-bottom:1px solid #333}
+.book-title{font-family:'Noto Sans SC',sans-serif;font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#c8502a;margin-bottom:8px}
+#sidebar-header h2{font-family:'ZCOOL XiaoWei',serif;font-size:15px;color:#f0ece4;line-height:1.5}
+#progress-container{padding:16px 20px 12px;border-bottom:1px solid #2a2824}
+#progress-label{font-family:'Noto Sans SC',sans-serif;font-size:11px;color:#888;margin-bottom:8px;display:flex;justify-content:space-between}
+#progress-track{height:4px;background:#333;border-radius:2px;overflow:hidden}
+#progress-fill{height:100%;background:linear-gradient(90deg,#c8502a,#e8783a);border-radius:2px;transition:width .3s;width:0%}
+#nav-sections{flex:1;overflow-y:auto;padding:12px 0}
+#nav-sections::-webkit-scrollbar{width:4px}#nav-sections::-webkit-scrollbar-thumb{background:#444;border-radius:2px}
+.nav-item{display:flex;align-items:center;gap:10px;padding:10px 20px;cursor:pointer;transition:all .2s;border-left:3px solid transparent;font-family:'Noto Sans SC',sans-serif;font-size:13px;color:#aaa;line-height:1.4}
+.nav-item:hover{background:#252220;color:#e8e4dc;border-left-color:#555}
+.nav-item.active{background:#2a2420;color:#f0ece4;border-left-color:#c8502a}
+.nav-dot{width:6px;height:6px;border-radius:50%;background:#444;flex-shrink:0;transition:background .2s}
+.nav-item.active .nav-dot,.nav-item:hover .nav-dot{background:#c8502a}
+#font-controls{padding:14px 20px;border-top:1px solid #2a2824;display:flex;align-items:center;gap:10px}
+#font-controls span{font-family:'Noto Sans SC',sans-serif;font-size:11px;color:#666;flex:1}
+.font-btn{background:#2a2824;border:none;color:#e8e4dc;width:30px;height:30px;border-radius:4px;cursor:pointer;font-size:16px;transition:background .2s}
+.font-btn:hover{background:#c8502a}
+#main{margin-left:var(--sidebar-w);min-height:100vh;padding:60px 60px 120px;max-width:calc(var(--sidebar-w) + var(--reading-w) + 120px)}
+.chapter-header{margin-bottom:64px;padding-bottom:40px;border-bottom:2px solid #e8e0d4}
+.chapter-label{font-family:'Noto Sans SC',sans-serif;font-size:12px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:#c8502a;margin-bottom:20px}
+.chapter-title{font-family:'ZCOOL XiaoWei',serif;font-size:42px;line-height:1.3;color:#1a1814;margin-bottom:12px}
+.chapter-subtitle{font-family:'Noto Sans SC',sans-serif;font-size:16px;color:#5a5550}
+.section{margin-bottom:56px;scroll-margin-top:40px}
+.section-title{font-family:'ZCOOL XiaoWei',serif;font-size:28px;color:#1a1814;margin-bottom:28px;padding-bottom:12px;border-bottom:1px solid #e0d8cc;line-height:1.4}
+.section-title::before{content:'';display:inline-block;width:5px;height:22px;background:#c8502a;border-radius:3px;margin-right:14px;vertical-align:middle;position:relative;top:-2px}
+p{margin-bottom:28px;max-width:var(--reading-w)}
+.hl-y{background:#fff3b0;padding:2px 5px;border-radius:3px}
+.hl-b{background:#d4eaff;padding:2px 5px;border-radius:3px}
+.hl-g{background:#d4f5e2;padding:2px 5px;border-radius:3px}
+.hl-o{background:#ffe0cc;padding:2px 5px;border-radius:3px}
+.callout{background:linear-gradient(135deg,#fff8f4,#fff2ea);border-left:4px solid #c8502a;border-radius:0 8px 8px 0;padding:20px 24px;margin:32px 0;max-width:var(--reading-w)}
+.callout-label{font-family:'Noto Sans SC',sans-serif;font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#c8502a;margin-bottom:10px}
+.callout p{margin-bottom:0;font-size:19px;line-height:1.9}
+.info-box{background:#f0f6ff;border:1px solid #c8dcf5;border-radius:8px;padding:20px 24px;margin:32px 0;max-width:var(--reading-w)}
+.info-box-title{font-family:'Noto Sans SC',sans-serif;font-size:13px;font-weight:700;color:#2a6bc8;margin-bottom:14px}
+.cards-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:var(--reading-w);margin:28px 0}
+.card{background:white;border:1px solid #e8e0d4;border-radius:10px;padding:20px;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.08)}
+.card-icon{font-size:26px;margin-bottom:10px}
+.card-label{font-family:'Noto Sans SC',sans-serif;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#5a5550;margin-bottom:5px}
+.card-title{font-family:'Noto Sans SC',sans-serif;font-size:16px;font-weight:700;color:#1a1814;margin-bottom:8px}
+.card p{font-size:14px;line-height:1.7;color:#5a5550;margin-bottom:0}
+.numbered-list{counter-reset:item;list-style:none;max-width:var(--reading-w);margin:0 0 28px}
+.numbered-list li{counter-increment:item;display:flex;gap:16px;margin-bottom:32px;align-items:flex-start}
+.numbered-list li::before{content:counter(item);font-family:'Noto Sans SC',sans-serif;font-size:14px;font-weight:700;background:#c8502a;color:white;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:4px}
+.numbered-list li>div{flex:1}
+.list-item-title{font-family:'Noto Sans SC',sans-serif;font-weight:700;font-size:18px;color:#1a1814;margin-bottom:10px;line-height:1.5}
+.tech-card{background:white;border:1px solid #e8e0d4;border-radius:10px;padding:22px;margin-bottom:18px;max-width:var(--reading-w);transition:transform .2s,box-shadow .2s}
+.tech-card:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.08)}
+.tech-card-header{display:flex;align-items:baseline;gap:12px;margin-bottom:12px}
+.tech-name{font-family:'Noto Sans SC',sans-serif;font-size:18px;font-weight:700;color:#1a1814}
+.tech-tag{font-family:'Noto Sans SC',sans-serif;font-size:11px;font-weight:700;background:#c8502a;color:white;padding:2px 8px;border-radius:20px;letter-spacing:.05em}
+.tech-card p{font-size:16px;line-height:1.8;color:#3a3630;margin-bottom:0}
+.quadrant-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:var(--reading-w);margin:28px 0}
+.quadrant{border-radius:10px;padding:20px;border:1px solid transparent}
+.q-origin{background:#fff0ee;border-color:#f0c4bc}
+.q-onward{background:#f0f6ff;border-color:#b8d4f5}
+.q-organic{background:#f0fff4;border-color:#b8e8c8}
+.q-omni{background:#f8f0ff;border-color:#d4b8f0}
+.q-label{font-family:'Noto Sans SC',sans-serif;font-size:11px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;margin-bottom:6px}
+.q-title{font-family:'Noto Sans SC',sans-serif;font-size:17px;font-weight:700;color:#1a1814;margin-bottom:10px}
+.quadrant p{font-size:14px;line-height:1.7;color:#3a3630;margin-bottom:0}
+.five-a{display:flex;gap:0;max-width:var(--reading-w);margin:28px 0;border-radius:10px;overflow:hidden;border:1px solid #e8e0d4}
+.a-step{flex:1;padding:16px 12px;text-align:center;border-right:1px solid #e8e0d4;background:white;transition:background .2s}
+.a-step:last-child{border-right:none}
+.a-step:hover{background:#fff8f4}
+.a-num{font-family:'Noto Sans SC',sans-serif;font-size:22px;font-weight:700;color:#c8502a;margin-bottom:4px}
+.a-name{font-family:'Noto Sans SC',sans-serif;font-size:13px;font-weight:700;color:#1a1814;margin-bottom:6px}
+.a-desc{font-size:12px;color:#5a5550;line-height:1.5}
+.summary-box{background:#1a1814;color:#f0ece4;border-radius:12px;padding:32px;max-width:var(--reading-w);margin:40px 0}
+.summary-title{font-family:'Noto Sans SC',sans-serif;font-size:12px;font-weight:700;letter-spacing:.25em;text-transform:uppercase;color:#c8502a;margin-bottom:16px}
+.summary-box p{color:#d8d4cc;margin-bottom:16px;font-size:18px}
+.summary-box p:last-child{margin-bottom:0}
+.reflection-box{background:#f5f0f8;border:1px solid #d8c8e8;border-radius:8px;padding:24px;max-width:var(--reading-w);margin:40px 0}
+.reflection-title{font-family:'Noto Sans SC',sans-serif;font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#6a4c93;margin-bottom:16px}
+.reflection-box p{color:#3a2a4a;margin-bottom:12px;font-size:18px}
+.reflection-box p:last-child{margin-bottom:0}
+#reading-mode-btn{position:fixed;bottom:30px;right:30px;background:#c8502a;color:white;border:none;border-radius:50px;padding:12px 20px;font-family:'Noto Sans SC',sans-serif;font-size:13px;font-weight:700;cursor:pointer;box-shadow:0 4px 20px rgba(200,80,42,.4);z-index:200;transition:all .2s}
+#reading-mode-btn:hover{transform:translateY(-2px)}
+body.focus-mode p:not(:hover){opacity:.3;transition:opacity .3s}
+body.focus-mode p:hover{opacity:1}
+/* mobile handled by responsive CSS above */#sidebar{display:none}#main{margin-left:0;padding:30px 24px 80px}.chapter-title{font-size:30px}.cards-grid,.quadrant-grid{grid-template-columns:1fr}.five-a{flex-direction:column}}
+/* ── MOBILE HAMBURGER ── */
+#menu-toggle{display:none;position:fixed;top:14px;left:14px;z-index:300;
+  background:#c8502a;border:none;border-radius:8px;width:40px;height:40px;
+  cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:5px}
+#menu-toggle span{display:block;width:20px;height:2px;background:#fff;border-radius:2px;
+  transition:transform .3s,opacity .3s}
+#menu-toggle.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+#menu-toggle.open span:nth-child(2){opacity:0}
+#menu-toggle.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+#sidebar-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:90}
+
+/* ── CHAPTER NAV BAR (bottom) ── */
+#chapter-nav{
+  position:fixed;bottom:0;left:0;right:0;
+  background:#fff;border-top:1px solid #e8e0d4;
+  display:flex;align-items:stretch;z-index:150;
+  box-shadow:0 -4px 20px rgba(0,0,0,.08)}
+.ch-nav-btn{
+  flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:10px 12px;text-decoration:none;color:#5a5550;
+  font-family:'Noto Sans SC',sans-serif;transition:background .2s;
+  border:none;background:transparent;cursor:pointer;gap:2px}
+.ch-nav-btn:hover,.ch-nav-btn:active{background:#fff8f4;color:#c8502a}
+.ch-nav-btn .nav-label{font-size:10px;letter-spacing:.08em;text-transform:uppercase;
+  color:#b0a89c;line-height:1}
+.ch-nav-btn .nav-title{font-size:13px;font-weight:700;line-height:1.3;
+  max-width:120px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ch-nav-btn .nav-arrow{font-size:18px;line-height:1}
+.ch-nav-home{flex:0 0 auto;padding:10px 16px;border-left:1px solid #e8e0d4;
+  border-right:1px solid #e8e0d4}
+.ch-nav-home .nav-icon{font-size:20px}
+.ch-nav-home .nav-label{font-size:9px}
+#main{padding-bottom:100px}  /* clear fixed nav bar */
+
+/* ── MOBILE OVERRIDES ── */
+@media(max-width:768px){
+  :root{--sidebar-w:0px;--font-size:18px}
+  body{font-size:var(--font-size)}
+  #menu-toggle{display:flex}
+  #sidebar{
+    transform:translateX(-100%);transition:transform .3s ease;
+    width:280px;z-index:200}
+  #sidebar.open{transform:translateX(0)}
+  #sidebar-overlay.open{display:block}
+  #main{margin-left:0;padding:20px 18px 100px}
+  .chapter-title{font-size:28px !important}
+  .chapter-header{margin-bottom:40px;padding-bottom:28px}
+  .section-title{font-size:22px !important}
+  .cards-grid,.quadrant-grid{grid-template-columns:1fr !important}
+  .five-a{flex-direction:column !important}
+  .a-step{border-right:none !important;border-bottom:1px solid #e8e0d4}
+  .a-step:last-child{border-bottom:none}
+  p{margin-bottom:22px}
+  .callout,.info-box,.summary-box,.reflection-box{margin:20px 0}
+  #reading-mode-btn{bottom:80px;right:16px;padding:10px 16px;font-size:12px}
+  #chapter-nav .nav-title{display:none}
+  #chapter-nav .ch-nav-btn{padding:8px}
+}
+@media(min-width:769px){
+  #chapter-nav{left:var(--sidebar-w)}
+  #main{padding-bottom:90px}
+}
+@media(max-width:480px){
+  .chapter-title{font-size:24px !important}
+  .hero-title{font-size:32px}
+  .gen-card,.tech-card{padding:16px}
+}
+
+</style></head>
+<body>
+<button id="menu-toggle" aria-label="菜单">
+  <span></span><span></span><span></span>
+</button>
+<div id="sidebar-overlay"></div>
+<nav id="sidebar">
+  <div id="sidebar-header"><div class="book-title">营销 5.0</div><h2>第十一章：增强型营销</h2></div>
+  <div id="progress-container"><div id="progress-label"><span>阅读进度</span><span id="progress-pct">0%</span></div><div id="progress-track"><div id="progress-fill"></div></div></div>
+  <div id="nav-sections"><div class="nav-item  active" data-target="s-intro"><div class="nav-dot"></div><span>开篇：国际象棋与人机协作</span></div>
+<div class="nav-item" data-target="s-tiered"><div class="nav-dot"></div><span>分层客户界面</span></div>
+<div class="nav-item" data-target="s-sales"><div class="nav-dot"></div><span>分层销售界面</span></div>
+<div class="nav-item" data-target="s-service"><div class="nav-dot"></div><span>分层客户服务界面</span></div>
+<div class="nav-item" data-target="s-frontline"><div class="nav-dot"></div><span>赋能一线员工数字工具</span></div>
+<div class="nav-item" data-target="s-summary"><div class="nav-dot"></div><span>本章小结</span></div></div>
+  <div id="font-controls"><span>字体大小</span><button class="font-btn" onclick="changeFont(-2)">A−</button><button class="font-btn" onclick="changeFont(2)">A+</button></div>
+</nav>
+<main id="main">
+  <div class="chapter-header"><div class="chapter-label">第十一章</div><h1 class="chapter-title">增强型营销</h1><div class="chapter-subtitle">科技赋能的人性化互动</div></div>
+  
+<div class="section" id="s-intro">
+<h2 class="section-title">开篇：国际象棋与人机协作</h2>
+<p>1997年，IBM深蓝超级计算机第一次击败了国际象棋世界冠军卡斯帕罗夫。许多人将这视为机器智能超越人类的标志——深蓝每秒能计算2亿个棋位，远超任何人类。</p>
+<p>但最精彩的故事发生在2005年。一场允许人机协作的"自由式象棋"锦标赛中，<span class="hl-y">两名业余棋手Steven Cramton和Zackary Stephen凭借三台普通电脑</span>，在决赛中击败了多位大师级选手及超级计算机。他们胜出的关键：更好地"教会"了机器——人机协作的质量，胜过了机器本身的算力。</p>
+<div class="callout">
+<div class="callout-label">核心启示</div>
+<p>人机协作永远优于单纯的人类专家或单纯的强大机器。关键在于找到<strong>两者的最佳共生点</strong>。这正是增强型营销（Augmented Marketing）的哲学基础——不是"AI取代人"，而是<strong>智能增强（IA）赋能人类做得更好</strong>。</p>
+</div>
+<p>在营销中，增强型营销专注于大量涉及人际界面的活动——销售和客户服务。在这些人力密集型工作中，<span class="hl-b">技术的角色是接管低价值任务，同时帮助人类做出更聪明的决策</span>。</p>
+</div>
+
+<div class="section" id="s-tiered">
+<h2 class="section-title">分层客户界面</h2>
+<p>客户界面是客户体验的重要组成部分。在酒店、医疗、专业服务等行业，许多界面主要由人来承担。礼宾、护士、顾问是关键资源，而机器尚无法匹敌其提供正确体验的能力。</p>
+<p>但培养这些人才需要多年时间，这使得企业难以扩张——形成了<span class="hl-o">增长的天花板</span>。增强营销提供了解决方案：建立分层界面系统，将数字界面和人工界面结合在结构化的金字塔中，让企业得以扩大规模，同时将宝贵的人力资源集中在真正需要的地方。</p>
+<div class="info-box">
+<div class="info-box-title">📊 Gartner预测</div>
+<p style="font-size:17px;line-height:1.9;color:#334;margin-bottom:0">到2022年，72%的客户互动将涉及AI、聊天机器人和移动消息等新兴技术。Y和Z世代将进一步驱动这一需求——他们视互联网为生活的必需品，技术为自身的延伸，不接受在线上和线下之间有明显隔断，即他们所说的"<strong>phygital</strong>（物理+数字融合）"世界。</p>
+</div>
+</div>
+
+<div class="section" id="s-sales">
+<h2 class="section-title">分层销售界面</h2>
+<p>在销售流程中，最常见的分层方式是基于销售漏斗阶段：</p>
+<p><span class="hl-y">漏斗顶部（ToFu）</span>——建立认知、产生线索、线索资格认定：由<strong>数字营销、社交媒体、自助式网站、AI聊天机器人</strong>处理，覆盖面广，成本低。</p>
+<p><span class="hl-b">漏斗中部（MoFu）</span>——培育线索、提升意向：由<strong>AI聊天机器人（取代电话销售）、AR应用（虚拟产品体验）、在线直播导购</strong>处理，在较低成本下保持互动。</p>
+<p><span class="hl-g">漏斗底部（BoFu）</span>——会面、说服、谈判、成交：由<strong>真实销售人员</strong>处理。最终成交通常需要强大的沟通和谈判技巧，是最昂贵的环节，因此只用于最有价值的潜在客户。</p>
+<p>零售业同样可以利用分层销售界面：数字渠道负责建立认知、吸引兴趣和促进试用；当顾客进入实体店时，他们已经充分了解产品，<span class="hl-o">店员更容易完成成交</span>。Sephora和IKEA都是这种O2O分层销售的优秀案例。</p>
+</div>
+
+<div class="section" id="s-service">
+<h2 class="section-title">分层客户服务界面</h2>
+<p>在客户服务中，最常见的分层依据是<span class="hl-y">客户终身价值（CLV）或忠诚度状态</span>——低CLV客户只能访问数字自助界面（低服务成本）；高CLV客户享有专属人工客服（高价值服务）。这种分层机制也激励客户主动提升消费来获得更好服务。</p>
+<p>知识库和社区论坛让客户能自助解决大多数常见问题。把这些知识库"喂给"AI，就能建立对话式聊天机器人或语音助手，让客户直接"询问"而不是"搜索"——提供即时答案和便利体验。</p>
+<p>建立分层服务体系的关键步骤：<span class="hl-b">构建常见问题知识库</span> → <span class="hl-g">建立动态客户分层模型</span>（财务指标+非财务指标）→ <span class="hl-o">创建多层服务选项</span>（自助→社区→聊天机器人→虚拟助手→升级至人工）→ 低层级客户只获得自助选项，高层级客户获得全部访问权限。</p>
+</div>
+
+<div class="section" id="s-frontline">
+<h2 class="section-title">赋能一线员工数字工具</h2>
+<p>增强营销不只是人机分工，也关乎<span class="hl-y">赋能有直接客户接触的一线员工</span>。尽管电商蓬勃发展，大多数零售销售仍然发生在实体店。大量消费者先在线上做足了研究才来到店里，他们对产品的了解有时比店员还深——这使一线员工的工作越来越有挑战性。</p>
+<p>AI洞察让一线员工能在接触顾客的瞬间就了解其偏好、购买历史和产品推荐，不再靠猜测，而是<span class="hl-b">依据数据建立个性化关系</span>。Sephora的数字化改造指南是最佳案例：彩妆师用Color IQ扫描顾客肤色，系统推荐精准色号，预约、服务和购买记录自动发送给顾客，极大提升复购率。</p>
+<p>赋能一线员工的三个步骤：<span class="hl-g">理解员工的痛点</span>（先做员工体验地图，找出让他们低效或无法满足客户的环节）→ <span class="hl-o">让员工参与技术选型测试</span>（不要只关注能集成到IT系统的，要关注真正解决问题的）→ <strong>聚焦变革管理</strong>（不是所有员工都是数字原住民，培训不只是技能，还有数字心态）。</p>
+</div>
+
+<div class="section" id="s-summary">
+<h2 class="section-title">本章小结</h2>
+<div class="summary-box">
+<div class="summary-title">核心要点</div>
+<p>人机协作在客户界面中能产生最佳效果。基础和标准化的查询交给数字界面；需要咨询和情感共鸣的互动留给人类。</p>
+<p>销售漏斗的顶部和中部可以委托给机器，底部由销售团队亲自跟进。客服中的大众客户由数字界面服务，最有价值的客户由专属客服团队负责。</p>
+<p><strong>增强营销还意味着用数据赋能一线员工。永远在线的聪明顾客，需要同样见多识广的一线员工来匹配——技术让这成为可能。</strong></p>
+</div>
+<div class="reflection-box">
+<div class="reflection-title">💬 思考问题</div>
+<p>你的销售和客服一线员工有哪些工作可以被机器系统接管？这样能释放多少人力做更高价值的事？</p>
+<p>如何用客户定向数据赋能你的销售人员提升成交率？有哪些现成的工具可以利用？</p>
+</div>
+</div>
+<nav id="chapter-nav"><a class="ch-nav-btn" href="ch10.html" title="第十章">
+          <div class="nav-arrow">←</div>
+          <div class="nav-label">上一章</div>
+          <div class="nav-title">上下文营销</div>
+        </a><a class="ch-nav-btn ch-nav-home" href="index.html" title="目录"><div class="nav-icon">☰</div><div class="nav-label">目录</div></a><a class="ch-nav-btn" href="ch12.html" title="第十二章">
+          <div class="nav-arrow">→</div>
+          <div class="nav-label">下一章</div>
+          <div class="nav-title">敏捷营销</div>
+        </a></nav>
+</main>
+<button id="reading-mode-btn" onclick="toggleFocus()">🎯 专注模式</button>
+<script>function updateProgress(){const d=document.body.scrollHeight-window.innerHeight,p=Math.round((window.scrollY/d)*100);document.getElementById('progress-fill').style.width=p+'%';document.getElementById('progress-pct').textContent=p+'%';document.querySelectorAll('.section').forEach(s=>{const r=s.getBoundingClientRect();if(r.top<=120&&r.bottom>120){document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));const ni=document.querySelector('[data-target="'+s.id+'"]');if(ni)ni.classList.add('active')}});}
+window.addEventListener('scroll',updateProgress);
+document.querySelectorAll('.nav-item').forEach(item=>{item.addEventListener('click',()=>{const t=document.getElementById(item.dataset.target);if(t)t.scrollIntoView({behavior:'smooth',block:'start'});});});
+let sz=20;function changeFont(d){sz=Math.max(16,Math.min(28,sz+d));document.documentElement.style.setProperty('--font-size',sz+'px');}
+let fm=false;function toggleFocus(){fm=!fm;document.body.classList.toggle('focus-mode',fm);document.getElementById('reading-mode-btn').textContent=fm?'✕ 退出专注':'🎯 专注模式';}
+// Hamburger menu
+const toggle = document.getElementById('menu-toggle');
+const sidebar = document.getElementById('sidebar');
+const overlay = document.getElementById('sidebar-overlay');
+if(toggle){
+  toggle.addEventListener('click',()=>{
+    const open = sidebar.classList.toggle('open');
+    overlay.classList.toggle('open', open);
+    toggle.classList.toggle('open', open);
+  });
+  overlay.addEventListener('click',()=>{
+    sidebar.classList.remove('open');
+    overlay.classList.remove('open');
+    toggle.classList.remove('open');
+  });
+  // Close sidebar when nav item clicked on mobile
+  document.querySelectorAll('.nav-item').forEach(item=>{
+    item.addEventListener('click',()=>{
+      if(window.innerWidth<=768){
+        sidebar.classList.remove('open');
+        overlay.classList.remove('open');
+        toggle.classList.remove('open');
+      }
+    });
+  });
+}
+
+</script>
+</body></html>

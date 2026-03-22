@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>营销5.0 · 第二章：代际鸿沟</title>
+<link href="https://fonts.googleapis.com/css2?family=ZCOOL+XiaoWei&family=Noto+Serif+SC:wght@400;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#faf8f4;--surface:#fff;--text:#1a1814;--text-soft:#5a5550;--accent:#c8502a;--accent2:#2a6bc8;--accent3:#2a8c5a;--hl-y:#fff3b0;--hl-b:#d4eaff;--hl-g:#d4f5e2;--hl-o:#ffe0cc;--sidebar-w:260px;--reading-w:720px;--line-h:2.1;--font-size:20px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Noto Serif SC',Georgia,serif;background:var(--bg);color:var(--text);font-size:var(--font-size);line-height:var(--line-h)}
+#sidebar{position:fixed;left:0;top:0;bottom:0;width:var(--sidebar-w);background:#1a1814;color:#e8e4dc;display:flex;flex-direction:column;z-index:100;overflow:hidden}
+#sidebar-header{padding:28px 20px 20px;border-bottom:1px solid #333}
+#sidebar-header .book-title{font-family:'Noto Sans SC',sans-serif;font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+#sidebar-header h2{font-family:'ZCOOL XiaoWei',serif;font-size:16px;color:#f0ece4;line-height:1.5}
+#progress-container{padding:16px 20px 12px;border-bottom:1px solid #2a2824}
+#progress-label{font-family:'Noto Sans SC',sans-serif;font-size:11px;color:#888;margin-bottom:8px;display:flex;justify-content:space-between}
+#progress-track{height:4px;background:#333;border-radius:2px;overflow:hidden}
+#progress-fill{height:100%;background:linear-gradient(90deg,var(--accent),#e8783a);border-radius:2px;transition:width .3s ease;width:0%}
+#nav-sections{flex:1;overflow-y:auto;padding:12px 0}
+#nav-sections::-webkit-scrollbar{width:4px}
+#nav-sections::-webkit-scrollbar-thumb{background:#444;border-radius:2px}
+.nav-item{display:flex;align-items:center;gap:10px;padding:10px 20px;cursor:pointer;transition:all .2s;border-left:3px solid transparent;font-family:'Noto Sans SC',sans-serif;font-size:13px;color:#aaa;line-height:1.4}
+.nav-item:hover{background:#252220;color:#e8e4dc;border-left-color:#555}
+.nav-item.active{background:#2a2420;color:#f0ece4;border-left-color:var(--accent)}
+.nav-dot{width:6px;height:6px;border-radius:50%;background:#444;flex-shrink:0;transition:background .2s}
+.nav-item.active .nav-dot,.nav-item:hover .nav-dot{background:var(--accent)}
+#font-controls{padding:14px 20px;border-top:1px solid #2a2824;display:flex;align-items:center;gap:10px}
+#font-controls span{font-family:'Noto Sans SC',sans-serif;font-size:11px;color:#666;flex:1}
+.font-btn{background:#2a2824;border:none;color:#e8e4dc;width:30px;height:30px;border-radius:4px;cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center;transition:background .2s}
+.font-btn:hover{background:var(--accent)}
+#main{margin-left:var(--sidebar-w);min-height:100vh;padding:60px 60px 120px;max-width:calc(var(--sidebar-w) + var(--reading-w) + 120px)}
+.chapter-header{margin-bottom:64px;padding-bottom:40px;border-bottom:2px solid #e8e0d4}
+.chapter-label{font-family:'Noto Sans SC',sans-serif;font-size:12px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--accent);margin-bottom:20px}
+.chapter-title{font-family:'ZCOOL XiaoWei',serif;font-size:42px;line-height:1.3;color:#1a1814;margin-bottom:12px}
+.chapter-subtitle{font-family:'Noto Sans SC',sans-serif;font-size:16px;color:var(--text-soft)}
+.section{margin-bottom:56px;scroll-margin-top:40px}
+.section-title{font-family:'ZCOOL XiaoWei',serif;font-size:28px;color:#1a1814;margin-bottom:28px;padding-bottom:12px;border-bottom:1px solid #e0d8cc;line-height:1.4}
+.section-title::before{content:'';display:inline-block;width:5px;height:22px;background:var(--accent);border-radius:3px;margin-right:14px;vertical-align:middle;position:relative;top:-2px}
+p{margin-bottom:28px;max-width:var(--reading-w)}
+.hl-y{background:var(--hl-y);padding:2px 5px;border-radius:3px}
+.hl-b{background:var(--hl-b);padding:2px 5px;border-radius:3px}
+.hl-g{background:var(--hl-g);padding:2px 5px;border-radius:3px}
+.hl-o{background:var(--hl-o);padding:2px 5px;border-radius:3px}
+.callout{background:linear-gradient(135deg,#fff8f4,#fff2ea);border-left:4px solid var(--accent);border-radius:0 8px 8px 0;padding:20px 24px;margin:32px 0;max-width:var(--reading-w)}
+.callout-label{font-family:'Noto Sans SC',sans-serif;font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
+.callout p{margin-bottom:0;font-size:19px;line-height:1.9}
+.info-box{background:#f0f6ff;border:1px solid #c8dcf5;border-radius:8px;padding:20px 24px;margin:32px 0;max-width:var(--reading-w)}
+.info-box-title{font-family:'Noto Sans SC',sans-serif;font-size:13px;font-weight:700;color:var(--accent2);margin-bottom:14px;letter-spacing:.05em}
+.gen-card{background:white;border:1px solid #e8e0d4;border-radius:10px;padding:24px;margin-bottom:20px;max-width:var(--reading-w);transition:transform .2s,box-shadow .2s}
+.gen-card:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.08)}
+.gen-card-header{display:flex;align-items:baseline;gap:12px;margin-bottom:14px}
+.gen-label{font-family:'Noto Sans SC',sans-serif;font-size:11px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--text-soft)}
+.gen-title{font-family:'Noto Sans SC',sans-serif;font-size:18px;font-weight:700;color:#1a1814}
+.gen-years{font-family:'Noto Sans SC',sans-serif;font-size:13px;color:var(--accent);font-weight:700}
+.gen-card p{font-size:17px;line-height:1.85;color:#3a3630;margin-bottom:0}
+.summary-box{background:#1a1814;color:#f0ece4;border-radius:12px;padding:32px;max-width:var(--reading-w);margin:40px 0}
+.summary-title{font-family:'Noto Sans SC',sans-serif;font-size:12px;font-weight:700;letter-spacing:.25em;text-transform:uppercase;color:var(--accent);margin-bottom:16px}
+.summary-box p{color:#d8d4cc;margin-bottom:16px;font-size:18px}
+.summary-box p:last-child{margin-bottom:0}
+.reflection-box{background:#f5f0f8;border:1px solid #d8c8e8;border-radius:8px;padding:24px;max-width:var(--reading-w);margin:40px 0}
+.reflection-title{font-family:'Noto Sans SC',sans-serif;font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#6a4c93;margin-bottom:16px}
+.reflection-box p{color:#3a2a4a;margin-bottom:12px;font-size:18px}
+.reflection-box p:last-child{margin-bottom:0}
+#reading-mode-btn{position:fixed;bottom:30px;right:30px;background:var(--accent);color:white;border:none;border-radius:50px;padding:12px 20px;font-family:'Noto Sans SC',sans-serif;font-size:13px;font-weight:700;cursor:pointer;box-shadow:0 4px 20px rgba(200,80,42,.4);z-index:200;transition:all .2s}
+#reading-mode-btn:hover{transform:translateY(-2px);box-shadow:0 6px 24px rgba(200,80,42,.5)}
+body.focus-mode p:not(:hover){opacity:.3;transition:opacity .3s}
+body.focus-mode p:hover{opacity:1}
+.timeline{max-width:var(--reading-w);margin:28px 0}
+.timeline-item{display:flex;gap:20px;margin-bottom:20px}
+.timeline-dot-col{display:flex;flex-direction:column;align-items:center;gap:0}
+.timeline-dot{width:14px;height:14px;border-radius:50%;background:var(--accent);flex-shrink:0;margin-top:6px}
+.timeline-line{width:2px;flex:1;background:#e8e0d4;min-height:20px}
+.timeline-content{flex:1;padding-bottom:12px}
+.timeline-year{font-family:'Noto Sans SC',sans-serif;font-size:12px;font-weight:700;color:var(--accent);margin-bottom:4px}
+.timeline-title{font-family:'Noto Sans SC',sans-serif;font-size:16px;font-weight:700;color:#1a1814;margin-bottom:6px}
+.timeline-content p{font-size:16px;color:var(--text-soft);line-height:1.7;margin-bottom:0}
+/* mobile handled by responsive CSS above */#sidebar{display:none}#main{margin-left:0;padding:30px 24px 80px}.chapter-title{font-size:30px}}
+
+/* ── MOBILE HAMBURGER ── */
+#menu-toggle{display:none;position:fixed;top:14px;left:14px;z-index:300;
+  background:#c8502a;border:none;border-radius:8px;width:40px;height:40px;
+  cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:5px}
+#menu-toggle span{display:block;width:20px;height:2px;background:#fff;border-radius:2px;
+  transition:transform .3s,opacity .3s}
+#menu-toggle.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+#menu-toggle.open span:nth-child(2){opacity:0}
+#menu-toggle.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+#sidebar-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:90}
+
+/* ── CHAPTER NAV BAR (bottom) ── */
+#chapter-nav{
+  position:fixed;bottom:0;left:0;right:0;
+  background:#fff;border-top:1px solid #e8e0d4;
+  display:flex;align-items:stretch;z-index:150;
+  box-shadow:0 -4px 20px rgba(0,0,0,.08)}
+.ch-nav-btn{
+  flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:10px 12px;text-decoration:none;color:#5a5550;
+  font-family:'Noto Sans SC',sans-serif;transition:background .2s;
+  border:none;background:transparent;cursor:pointer;gap:2px}
+.ch-nav-btn:hover,.ch-nav-btn:active{background:#fff8f4;color:#c8502a}
+.ch-nav-btn .nav-label{font-size:10px;letter-spacing:.08em;text-transform:uppercase;
+  color:#b0a89c;line-height:1}
+.ch-nav-btn .nav-title{font-size:13px;font-weight:700;line-height:1.3;
+  max-width:120px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ch-nav-btn .nav-arrow{font-size:18px;line-height:1}
+.ch-nav-home{flex:0 0 auto;padding:10px 16px;border-left:1px solid #e8e0d4;
+  border-right:1px solid #e8e0d4}
+.ch-nav-home .nav-icon{font-size:20px}
+.ch-nav-home .nav-label{font-size:9px}
+#main{padding-bottom:100px}  /* clear fixed nav bar */
+
+/* ── MOBILE OVERRIDES ── */
+@media(max-width:768px){
+  :root{--sidebar-w:0px;--font-size:18px}
+  body{font-size:var(--font-size)}
+  #menu-toggle{display:flex}
+  #sidebar{
+    transform:translateX(-100%);transition:transform .3s ease;
+    width:280px;z-index:200}
+  #sidebar.open{transform:translateX(0)}
+  #sidebar-overlay.open{display:block}
+  #main{margin-left:0;padding:20px 18px 100px}
+  .chapter-title{font-size:28px !important}
+  .chapter-header{margin-bottom:40px;padding-bottom:28px}
+  .section-title{font-size:22px !important}
+  .cards-grid,.quadrant-grid{grid-template-columns:1fr !important}
+  .five-a{flex-direction:column !important}
+  .a-step{border-right:none !important;border-bottom:1px solid #e8e0d4}
+  .a-step:last-child{border-bottom:none}
+  p{margin-bottom:22px}
+  .callout,.info-box,.summary-box,.reflection-box{margin:20px 0}
+  #reading-mode-btn{bottom:80px;right:16px;padding:10px 16px;font-size:12px}
+  #chapter-nav .nav-title{display:none}
+  #chapter-nav .ch-nav-btn{padding:8px}
+}
+@media(min-width:769px){
+  #chapter-nav{left:var(--sidebar-w)}
+  #main{padding-bottom:90px}
+}
+@media(max-width:480px){
+  .chapter-title{font-size:24px !important}
+  .hero-title{font-size:32px}
+  .gen-card,.tech-card{padding:16px}
+}
+
+</style>
+</head>
+<body>
+<button id="menu-toggle" aria-label="菜单">
+  <span></span><span></span><span></span>
+</button>
+<div id="sidebar-overlay"></div>
+<nav id="sidebar">
+  <div id="sidebar-header">
+    <div class="book-title">营销 5.0</div>
+    <h2>第二章：代际鸿沟</h2>
+  </div>
+  <div id="progress-container">
+    <div id="progress-label"><span>阅读进度</span><span id="progress-pct">0%</span></div>
+    <div id="progress-track"><div id="progress-fill"></div></div>
+  </div>
+  <div id="nav-sections">
+    <div class="nav-item active" data-target="s-intro"><div class="nav-dot"></div><span>开篇故事</span></div>
+    <div class="nav-item" data-target="s-challenge"><div class="nav-dot"></div><span>服务不同代际的挑战</span></div>
+    <div class="nav-item" data-target="s-five"><div class="nav-dot"></div><span>五大代际详解</span></div>
+    <div class="nav-item" data-target="s-lifestage"><div class="nav-dot"></div><span>人生阶段与营销</span></div>
+    <div class="nav-item" data-target="s-evolution"><div class="nav-dot"></div><span>代际差异与营销演变</span></div>
+    <div class="nav-item" data-target="s-summary"><div class="nav-dot"></div><span>本章小结</span></div>
+  </div>
+  <div id="font-controls">
+    <span>字体大小</span>
+    <button class="font-btn" onclick="changeFont(-2)">A−</button>
+    <button class="font-btn" onclick="changeFont(2)">A+</button>
+  </div>
+</nav>
+
+<main id="main">
+  <div class="chapter-header">
+    <div class="chapter-label">第二章</div>
+    <h1 class="chapter-title">代际鸿沟</h1>
+    <div class="chapter-subtitle">向婴儿潮、X、Y、Z与Alpha世代营销</div>
+  </div>
+
+  <div class="section" id="s-intro">
+    <h2 class="section-title">一个真实的故事</h2>
+    <p>一位25岁的营销助理经理受命为一款面向千禧一代的新产品设计平面广告。她访谈了潜在顾客，做出了一版视觉精美、图文简洁的广告——一行文案加一个网站链接。</p>
+    <p>她没预料到的是：她50岁的营销经理抱怨广告缺乏对<span class="hl-y">产品特性、优势和利益</span>的详细说明。她认为经理不懂针对千禧一代的极简营销方式，一气之下辞职了——这反而印证了经理对年轻员工无法接受批评的判断。</p>
+    <div class="callout">
+      <div class="callout-label">核心矛盾</div>
+      <p>这种<strong>代际错位</strong>如今在许多组织中普遍存在。营销人员正面临同时服务五个不同世代的挑战：婴儿潮、X、Y、Z和Alpha世代。</p>
+    </div>
+    <p>这四个在职世代的<span class="hl-b">科技素养差异巨大</span>。用代际视角看市场，能帮助营销人理解如何最好地实施科技驱动的营销5.0。</p>
+  </div>
+
+  <div class="section" id="s-challenge">
+    <h2 class="section-title">服务不同代际的挑战</h2>
+    <p>每个世代都被不同的社会文化环境和人生经历所塑造。X世代的父母要么离异、要么双职工，他们在缺少陪伴中长大，被MTV音乐视频塑造了文化观，因此<span class="hl-g">比其他世代更重视工作与生活的平衡</span>，也更独立和有创造力。</p>
+    <p>每个世代对产品和服务的偏好也大相径庭。Y世代更重视<span class="hl-y">体验而非拥有</span>：他们宁愿叫Uber也不想买车，宁愿在Spotify上流媒体也不想购买专辑。这一偏好催生了各种按需服务和订阅模式。</p>
+    <p>尽管理解了各世代的差异需求，大多数企业却没有做好同时服务所有世代的准备。它们往往被<span class="hl-o">僵化的产品组合</span>束缚，只能服务两三个世代。</p>
+    <div class="info-box">
+      <div class="info-box-title">📊 营销人面对的两难困境</div>
+      <p style="font-size:17px;line-height:1.9;margin-bottom:0;color:#334">最大价值仍在服务<span class="hl-b">婴儿潮和X世代</span>时创造（购买力强）；但最大品牌资产在被<span class="hl-g">Y世代和Z世代</span>背书时形成（酷因子+数字影响力）。而且Y、Z世代正开始影响其父母的购买决策——企业必须在"<strong>当下价值最大化</strong>"与"<strong>面向未来定位</strong>"之间找到平衡。</p>
+    </div>
+  </div>
+
+  <div class="section" id="s-five">
+    <h2 class="section-title">五大代际详解</h2>
+    <p>代际群体是大众市场细分中最常见的方式之一：出生在同一时期的人经历了相同的重大事件，因此拥有相似的价值观、态度和行为。</p>
+
+    <div class="gen-card" style="border-top:3px solid #c8a020;">
+      <div class="gen-card-header">
+        <div>
+          <div class="gen-label">第一代</div>
+          <div class="gen-title">婴儿潮一代 👴👵</div>
+        </div>
+        <div class="gen-years">1946—1964年</div>
+      </div>
+      <p>二战后出生率激增催生的这一代人，曾是营销人的主要目标市场。早期婴儿潮经历了1960年代的社会动荡，与反文化运动、环保主义、嬉皮士生活方式密切相关。</p>
+      <p>今天，<span class="hl-y">他们仍活跃在职场</span>，延迟退休，掌握企业最高权力。但年轻一代批评他们不愿拥抱新技术，固守传统商业思维。</p>
+    </div>
+
+    <div class="gen-card" style="border-top:3px solid #2a6bc8;">
+      <div class="gen-card-header">
+        <div>
+          <div class="gen-label">第二代</div>
+          <div class="gen-title">X世代：被遗忘的中间世代 👔</div>
+        </div>
+        <div class="gen-years">1965—1980年</div>
+      </div>
+      <p>被婴儿潮和千禧一代的光芒所遮蔽，X世代被称为<span class="hl-b">"被遗忘的中间世代"</span>。他们经历了磁带Walkman到CD到MP3到流媒体的完整音乐技术迭代，见证了录像店的兴衰与视频流媒体的崛起。</p>
+      <p>正是互联网的兴起伴随他们进入职场，使他们成为<span class="hl-g">早期互联网采用者</span>。凭借20年平均工作经验和强烈职业道德，X世代如今掌握了大多数企业领导职位。许多人在40多岁时离开雇主，创业成功。</p>
+    </div>
+
+    <div class="gen-card" style="border-top:3px solid #2a8c5a;">
+      <div class="gen-card-header">
+        <div>
+          <div class="gen-label">第三代</div>
+          <div class="gen-title">Y世代（千禧一代）：质疑一切 💬</div>
+        </div>
+        <div class="gen-years">1981—1996年</div>
+      </div>
+      <p>Y世代是近几十年来被谈论最多的群体。他们是<span class="hl-y">第一个与社交媒体深度绑定</span>的世代，在社交媒体上公开表达自我，强烈依赖同伴认可，更信任同伴推荐而非品牌广告。</p>
+      <p>他们更开放、更理想主义，质疑一切——这让他们容易与期待服从规范的长辈发生职场冲突。两个子世代存在差异：<span class="hl-o">1980年代出生</span>的经历了2008年金融危机，有清晰的工作与生活界限；<span class="hl-b">1990年代出生</span>的则更愿意将个人与职业生活融合，只想做自己喜欢的工作。</p>
+    </div>
+
+    <div class="gen-card" style="border-top:3px solid #c8502a;">
+      <div class="gen-card-header">
+        <div>
+          <div class="gen-label">第四代</div>
+          <div class="gen-title">Z世代：第一批数字原住民 📱</div>
+        </div>
+        <div class="gen-years">1997—2009年</div>
+      </div>
+      <p>Z世代是<span class="hl-y">真正的数字原住民</span>——他们出生时互联网已是主流，从未经历过没有网络的生活。他们通过多屏持续消费内容，几乎感受不到线上与线下的边界。</p>
+      <p>与Y世代的理想主义不同，Z世代更<span class="hl-g">务实</span>。他们讨厌过度修饰的品牌形象，喜欢真实、原汁原味的内容。他们非常关注社会变革和环境可持续性，并相信自己的日常消费选择能真正推动企业改变。到2025年，Z世代将占据大多数劳动力席位。</p>
+    </div>
+
+    <div class="gen-card" style="border-top:3px solid #9c59c8;">
+      <div class="gen-card-header">
+        <div>
+          <div class="gen-label">第五代</div>
+          <div class="gen-title">Alpha世代：千禧一代的孩子 🤖</div>
+        </div>
+        <div class="gen-years">2010—2025年</div>
+      </div>
+      <p>Alpha世代是真正的<span class="hl-b">21世纪儿童</span>，由Mark McCrindle命名，象征着被科技融合塑造的全新世代。第一代iPad的发布（2010年）标志着这一代人的出现。</p>
+      <p>他们从小就主动消费移动端内容，对科技不只是接受，而是视为自身的延伸。今天，他们已对家庭消费决策有重要影响：<span class="hl-o">74%的千禧一代父母</span>会让Alpha世代孩子参与家庭决策，55%的孩子愿意购买社交媒体网红使用的产品。</p>
+    </div>
+  </div>
+
+  <div class="section" id="s-lifestage">
+    <h2 class="section-title">人生阶段与营销</h2>
+    <p>理解五个世代的关键，在于分析他们经历的人生阶段。人生通常有四个阶段，每个约20年，进入下一阶段时，人生目标和优先级会发生重大转变：</p>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-dot-col"><div class="timeline-dot"></div><div class="timeline-line"></div></div>
+        <div class="timeline-content">
+          <div class="timeline-year">第一阶段（0—20岁）</div>
+          <div class="timeline-title">🌱 基础期（Fundamental）</div>
+          <p>探索与适应环境，通过正规教育和社交关系学习知识技能，寻找自我认同。</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot-col"><div class="timeline-dot"></div><div class="timeline-line"></div></div>
+        <div class="timeline-content">
+          <div class="timeline-year">第二阶段（20—40岁）</div>
+          <div class="timeline-title">🚀 前沿期（Forefront）</div>
+          <p>从学习过渡到工作，建立职业，更愿意冒险，探索人生，开始投入浪漫关系。</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot-col"><div class="timeline-dot"></div><div class="timeline-line"></div></div>
+        <div class="timeline-content">
+          <div class="timeline-year">第三阶段（40—60岁）</div>
+          <div class="timeline-title">🏡 培育期（Fostering）</div>
+          <p>安定下来，组建家庭，专注育儿与家庭生活，在工作中强调指导后辈，开始回馈社会。</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot-col"><div class="timeline-dot" style="background:#aaa"></div></div>
+        <div class="timeline-content">
+          <div class="timeline-year">第四阶段（60岁+）</div>
+          <div class="timeline-title">🌅 终章期（Final）</div>
+          <p>适应老龄，追求有意义的活动，从人生经历中提炼智慧，传承给后代。</p>
+        </div>
+      </div>
+    </div>
+    <div class="callout">
+      <div class="callout-label">重要洞察</div>
+      <p>Z世代和Alpha世代的人生阶段更短——他们在更年轻的时候就拥有更成熟的心态，愿意承担风险、通过实践学习。他们甚至在20岁之前就有强烈的社会贡献欲望。<strong>服务这两代人，不只是运用技术，而是用技术赋能以人为本的解决方案。</strong></p>
+    </div>
+  </div>
+
+  <div class="section" id="s-evolution">
+    <h2 class="section-title">代际差异与营销演变</h2>
+    <p>营销的每一次演变，都是对主导市场的代际偏好的回应：</p>
+    <div class="info-box">
+      <div class="info-box-title">📈 营销演变时间轴</div>
+      <p style="font-size:16px;line-height:2;color:#334;margin-bottom:0">
+        <span class="hl-y"><strong>营销1.0</strong>（1950年代起）</span>——产品导向，服务富裕婴儿潮和其父母，追求完美产品，以客户满意度为目标。<br>
+        <span class="hl-b"><strong>营销2.0</strong>（1960—1970年代）</span>——客户导向，应对反消费主义运动和X世代的节俭，强调STP细分定位，目标从满意转向留存。<br>
+        <span class="hl-g"><strong>营销3.0</strong>（2000年代末）</span>——以人为本，Y世代崛起+金融危机，要求企业承担社会与环境责任。<br>
+        <span class="hl-o"><strong>营销4.0</strong>（2016年）</span>——数字化转型，Y和Z世代驱动，全渠道营销，从传统迈向数字。<br>
+        <strong>营销5.0（现在）</strong>——科技为人类服务，Z和Alpha世代驱动，整合3.0的人文关怀与4.0的技术赋能。
+      </p>
+    </div>
+    <p>在未来十年，<span class="hl-b">X世代</span>将主导营销领导层，由Y世代中层管理者支持，共同制定服务<span class="hl-g">Z和Alpha世代</span>的市场战略。</p>
+    <p>这两个最年轻的世代将成为营销5.0的催化剂：他们深切关注科技如何赋能人类、改善生活、创造幸福。<span class="hl-y">能赢得Z和Alpha世代信任的企业</span>，将在营销5.0时代赢得竞争。</p>
+  </div>
+
+  <div class="section" id="s-summary">
+    <h2 class="section-title">本章小结</h2>
+    <div class="summary-box">
+      <div class="summary-title">核心要点</div>
+      <p>历史上首次，五个代际同时活跃在地球上。每个世代都有独特的价值观、行为和对营销的期望。</p>
+      <p>X世代将主导未来十年的营销决策层；Y世代提供中层支持；而Z和Alpha世代既是主要消费市场，也将是驱动营销5.0演变的核心动力。</p>
+      <p>服务这两个最年轻的世代，关键不是技术本身，而是<strong>用技术来实现以人为本的解决方案</strong>。</p>
+    </div>
+    <div class="reflection-box">
+      <div class="reflection-title">💬 思考问题</div>
+      <p>你的组织目前在服务哪些世代？你是否充分理解了它们各自的偏好和行为？</p>
+      <p>你的组织是否为未来做好了准备？即，是否在为服务数字原住民——Z世代和Alpha世代——做准备？</p>
+    </div>
+  </div>
+<nav id="chapter-nav"><a class="ch-nav-btn" href="marketing50_chapter1.html" title="第一章">
+          <div class="nav-arrow">←</div>
+          <div class="nav-label">上一章</div>
+          <div class="nav-title">欢迎来到营销5.0</div>
+        </a><a class="ch-nav-btn ch-nav-home" href="index.html" title="目录"><div class="nav-icon">☰</div><div class="nav-label">目录</div></a><a class="ch-nav-btn" href="ch3.html" title="第三章">
+          <div class="nav-arrow">→</div>
+          <div class="nav-label">下一章</div>
+          <div class="nav-title">贫富两极分化</div>
+        </a></nav>
+</main>
+
+<button id="reading-mode-btn" onclick="toggleFocus()">🎯 专注模式</button>
+
+<script>
+function updateProgress(){const d=document.body.scrollHeight-window.innerHeight,p=Math.round((window.scrollY/d)*100);document.getElementById('progress-fill').style.width=p+'%';document.getElementById('progress-pct').textContent=p+'%';document.querySelectorAll('.section').forEach(s=>{const r=s.getBoundingClientRect();if(r.top<=120&&r.bottom>120){document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));const ni=document.querySelector('[data-target="'+s.id+'"]');if(ni)ni.classList.add('active')}});}
+window.addEventListener('scroll',updateProgress);
+document.querySelectorAll('.nav-item').forEach(item=>{item.addEventListener('click',()=>{const t=document.getElementById(item.dataset.target);if(t)t.scrollIntoView({behavior:'smooth',block:'start'});});});
+let currentSize=20;function changeFont(d){currentSize=Math.max(16,Math.min(28,currentSize+d));document.documentElement.style.setProperty('--font-size',currentSize+'px');}
+let focusMode=false;function toggleFocus(){focusMode=!focusMode;document.body.classList.toggle('focus-mode',focusMode);document.getElementById('reading-mode-btn').textContent=focusMode?'✕ 退出专注':'🎯 专注模式';}
+
+// Hamburger menu
+const toggle = document.getElementById('menu-toggle');
+const sidebar = document.getElementById('sidebar');
+const overlay = document.getElementById('sidebar-overlay');
+if(toggle){
+  toggle.addEventListener('click',()=>{
+    const open = sidebar.classList.toggle('open');
+    overlay.classList.toggle('open', open);
+    toggle.classList.toggle('open', open);
+  });
+  overlay.addEventListener('click',()=>{
+    sidebar.classList.remove('open');
+    overlay.classList.remove('open');
+    toggle.classList.remove('open');
+  });
+  // Close sidebar when nav item clicked on mobile
+  document.querySelectorAll('.nav-item').forEach(item=>{
+    item.addEventListener('click',()=>{
+      if(window.innerWidth<=768){
+        sidebar.classList.remove('open');
+        overlay.classList.remove('open');
+        toggle.classList.remove('open');
+      }
+    });
+  });
+}
+
+</script>
+</body>
+</html>

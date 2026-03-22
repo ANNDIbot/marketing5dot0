@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>营销5.0 · 第七章：新客户体验</title>
+<link href="https://fonts.googleapis.com/css2?family=ZCOOL+XiaoWei&family=Noto+Serif+SC:wght@400;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>:root{--bg:#faf8f4;--text:#1a1814;--text-soft:#5a5550;--accent:#c8502a;--accent2:#2a6bc8;--accent3:#2a8c5a;--hl-y:#fff3b0;--hl-b:#d4eaff;--hl-g:#d4f5e2;--hl-o:#ffe0cc;--sidebar-w:260px;--reading-w:720px;--line-h:2.1;--font-size:20px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Noto Serif SC',Georgia,serif;background:var(--bg);color:var(--text);font-size:var(--font-size);line-height:var(--line-h)}
+#sidebar{position:fixed;left:0;top:0;bottom:0;width:var(--sidebar-w);background:#1a1814;color:#e8e4dc;display:flex;flex-direction:column;z-index:100;overflow:hidden}
+#sidebar-header{padding:28px 20px 20px;border-bottom:1px solid #333}
+.book-title{font-family:'Noto Sans SC',sans-serif;font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#c8502a;margin-bottom:8px}
+#sidebar-header h2{font-family:'ZCOOL XiaoWei',serif;font-size:15px;color:#f0ece4;line-height:1.5}
+#progress-container{padding:16px 20px 12px;border-bottom:1px solid #2a2824}
+#progress-label{font-family:'Noto Sans SC',sans-serif;font-size:11px;color:#888;margin-bottom:8px;display:flex;justify-content:space-between}
+#progress-track{height:4px;background:#333;border-radius:2px;overflow:hidden}
+#progress-fill{height:100%;background:linear-gradient(90deg,#c8502a,#e8783a);border-radius:2px;transition:width .3s;width:0%}
+#nav-sections{flex:1;overflow-y:auto;padding:12px 0}
+#nav-sections::-webkit-scrollbar{width:4px}#nav-sections::-webkit-scrollbar-thumb{background:#444;border-radius:2px}
+.nav-item{display:flex;align-items:center;gap:10px;padding:10px 20px;cursor:pointer;transition:all .2s;border-left:3px solid transparent;font-family:'Noto Sans SC',sans-serif;font-size:13px;color:#aaa;line-height:1.4}
+.nav-item:hover{background:#252220;color:#e8e4dc;border-left-color:#555}
+.nav-item.active{background:#2a2420;color:#f0ece4;border-left-color:#c8502a}
+.nav-dot{width:6px;height:6px;border-radius:50%;background:#444;flex-shrink:0;transition:background .2s}
+.nav-item.active .nav-dot,.nav-item:hover .nav-dot{background:#c8502a}
+#font-controls{padding:14px 20px;border-top:1px solid #2a2824;display:flex;align-items:center;gap:10px}
+#font-controls span{font-family:'Noto Sans SC',sans-serif;font-size:11px;color:#666;flex:1}
+.font-btn{background:#2a2824;border:none;color:#e8e4dc;width:30px;height:30px;border-radius:4px;cursor:pointer;font-size:16px;transition:background .2s}
+.font-btn:hover{background:#c8502a}
+#main{margin-left:var(--sidebar-w);min-height:100vh;padding:60px 60px 120px;max-width:calc(var(--sidebar-w) + var(--reading-w) + 120px)}
+.chapter-header{margin-bottom:64px;padding-bottom:40px;border-bottom:2px solid #e8e0d4}
+.chapter-label{font-family:'Noto Sans SC',sans-serif;font-size:12px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:#c8502a;margin-bottom:20px}
+.chapter-title{font-family:'ZCOOL XiaoWei',serif;font-size:42px;line-height:1.3;color:#1a1814;margin-bottom:12px}
+.chapter-subtitle{font-family:'Noto Sans SC',sans-serif;font-size:16px;color:#5a5550}
+.section{margin-bottom:56px;scroll-margin-top:40px}
+.section-title{font-family:'ZCOOL XiaoWei',serif;font-size:28px;color:#1a1814;margin-bottom:28px;padding-bottom:12px;border-bottom:1px solid #e0d8cc;line-height:1.4}
+.section-title::before{content:'';display:inline-block;width:5px;height:22px;background:#c8502a;border-radius:3px;margin-right:14px;vertical-align:middle;position:relative;top:-2px}
+p{margin-bottom:28px;max-width:var(--reading-w)}
+.hl-y{background:#fff3b0;padding:2px 5px;border-radius:3px}
+.hl-b{background:#d4eaff;padding:2px 5px;border-radius:3px}
+.hl-g{background:#d4f5e2;padding:2px 5px;border-radius:3px}
+.hl-o{background:#ffe0cc;padding:2px 5px;border-radius:3px}
+.callout{background:linear-gradient(135deg,#fff8f4,#fff2ea);border-left:4px solid #c8502a;border-radius:0 8px 8px 0;padding:20px 24px;margin:32px 0;max-width:var(--reading-w)}
+.callout-label{font-family:'Noto Sans SC',sans-serif;font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#c8502a;margin-bottom:10px}
+.callout p{margin-bottom:0;font-size:19px;line-height:1.9}
+.info-box{background:#f0f6ff;border:1px solid #c8dcf5;border-radius:8px;padding:20px 24px;margin:32px 0;max-width:var(--reading-w)}
+.info-box-title{font-family:'Noto Sans SC',sans-serif;font-size:13px;font-weight:700;color:#2a6bc8;margin-bottom:14px}
+.cards-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:var(--reading-w);margin:28px 0}
+.card{background:white;border:1px solid #e8e0d4;border-radius:10px;padding:20px;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.08)}
+.card-icon{font-size:26px;margin-bottom:10px}
+.card-label{font-family:'Noto Sans SC',sans-serif;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#5a5550;margin-bottom:5px}
+.card-title{font-family:'Noto Sans SC',sans-serif;font-size:16px;font-weight:700;color:#1a1814;margin-bottom:8px}
+.card p{font-size:14px;line-height:1.7;color:#5a5550;margin-bottom:0}
+.numbered-list{counter-reset:item;list-style:none;max-width:var(--reading-w);margin:0 0 28px}
+.numbered-list li{counter-increment:item;display:flex;gap:16px;margin-bottom:32px;align-items:flex-start}
+.numbered-list li::before{content:counter(item);font-family:'Noto Sans SC',sans-serif;font-size:14px;font-weight:700;background:#c8502a;color:white;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:4px}
+.numbered-list li>div{flex:1}
+.list-item-title{font-family:'Noto Sans SC',sans-serif;font-weight:700;font-size:18px;color:#1a1814;margin-bottom:10px;line-height:1.5}
+.tech-card{background:white;border:1px solid #e8e0d4;border-radius:10px;padding:22px;margin-bottom:18px;max-width:var(--reading-w);transition:transform .2s,box-shadow .2s}
+.tech-card:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.08)}
+.tech-card-header{display:flex;align-items:baseline;gap:12px;margin-bottom:12px}
+.tech-name{font-family:'Noto Sans SC',sans-serif;font-size:18px;font-weight:700;color:#1a1814}
+.tech-tag{font-family:'Noto Sans SC',sans-serif;font-size:11px;font-weight:700;background:#c8502a;color:white;padding:2px 8px;border-radius:20px;letter-spacing:.05em}
+.tech-card p{font-size:16px;line-height:1.8;color:#3a3630;margin-bottom:0}
+.quadrant-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:var(--reading-w);margin:28px 0}
+.quadrant{border-radius:10px;padding:20px;border:1px solid transparent}
+.q-origin{background:#fff0ee;border-color:#f0c4bc}
+.q-onward{background:#f0f6ff;border-color:#b8d4f5}
+.q-organic{background:#f0fff4;border-color:#b8e8c8}
+.q-omni{background:#f8f0ff;border-color:#d4b8f0}
+.q-label{font-family:'Noto Sans SC',sans-serif;font-size:11px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;margin-bottom:6px}
+.q-title{font-family:'Noto Sans SC',sans-serif;font-size:17px;font-weight:700;color:#1a1814;margin-bottom:10px}
+.quadrant p{font-size:14px;line-height:1.7;color:#3a3630;margin-bottom:0}
+.five-a{display:flex;gap:0;max-width:var(--reading-w);margin:28px 0;border-radius:10px;overflow:hidden;border:1px solid #e8e0d4}
+.a-step{flex:1;padding:16px 12px;text-align:center;border-right:1px solid #e8e0d4;background:white;transition:background .2s}
+.a-step:last-child{border-right:none}
+.a-step:hover{background:#fff8f4}
+.a-num{font-family:'Noto Sans SC',sans-serif;font-size:22px;font-weight:700;color:#c8502a;margin-bottom:4px}
+.a-name{font-family:'Noto Sans SC',sans-serif;font-size:13px;font-weight:700;color:#1a1814;margin-bottom:6px}
+.a-desc{font-size:12px;color:#5a5550;line-height:1.5}
+.summary-box{background:#1a1814;color:#f0ece4;border-radius:12px;padding:32px;max-width:var(--reading-w);margin:40px 0}
+.summary-title{font-family:'Noto Sans SC',sans-serif;font-size:12px;font-weight:700;letter-spacing:.25em;text-transform:uppercase;color:#c8502a;margin-bottom:16px}
+.summary-box p{color:#d8d4cc;margin-bottom:16px;font-size:18px}
+.summary-box p:last-child{margin-bottom:0}
+.reflection-box{background:#f5f0f8;border:1px solid #d8c8e8;border-radius:8px;padding:24px;max-width:var(--reading-w);margin:40px 0}
+.reflection-title{font-family:'Noto Sans SC',sans-serif;font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#6a4c93;margin-bottom:16px}
+.reflection-box p{color:#3a2a4a;margin-bottom:12px;font-size:18px}
+.reflection-box p:last-child{margin-bottom:0}
+#reading-mode-btn{position:fixed;bottom:30px;right:30px;background:#c8502a;color:white;border:none;border-radius:50px;padding:12px 20px;font-family:'Noto Sans SC',sans-serif;font-size:13px;font-weight:700;cursor:pointer;box-shadow:0 4px 20px rgba(200,80,42,.4);z-index:200;transition:all .2s}
+#reading-mode-btn:hover{transform:translateY(-2px)}
+body.focus-mode p:not(:hover){opacity:.3;transition:opacity .3s}
+body.focus-mode p:hover{opacity:1}
+/* mobile handled by responsive CSS above */#sidebar{display:none}#main{margin-left:0;padding:30px 24px 80px}.chapter-title{font-size:30px}.cards-grid,.quadrant-grid{grid-template-columns:1fr}.five-a{flex-direction:column}}
+/* ── MOBILE HAMBURGER ── */
+#menu-toggle{display:none;position:fixed;top:14px;left:14px;z-index:300;
+  background:#c8502a;border:none;border-radius:8px;width:40px;height:40px;
+  cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:5px}
+#menu-toggle span{display:block;width:20px;height:2px;background:#fff;border-radius:2px;
+  transition:transform .3s,opacity .3s}
+#menu-toggle.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+#menu-toggle.open span:nth-child(2){opacity:0}
+#menu-toggle.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+#sidebar-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:90}
+
+/* ── CHAPTER NAV BAR (bottom) ── */
+#chapter-nav{
+  position:fixed;bottom:0;left:0;right:0;
+  background:#fff;border-top:1px solid #e8e0d4;
+  display:flex;align-items:stretch;z-index:150;
+  box-shadow:0 -4px 20px rgba(0,0,0,.08)}
+.ch-nav-btn{
+  flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:10px 12px;text-decoration:none;color:#5a5550;
+  font-family:'Noto Sans SC',sans-serif;transition:background .2s;
+  border:none;background:transparent;cursor:pointer;gap:2px}
+.ch-nav-btn:hover,.ch-nav-btn:active{background:#fff8f4;color:#c8502a}
+.ch-nav-btn .nav-label{font-size:10px;letter-spacing:.08em;text-transform:uppercase;
+  color:#b0a89c;line-height:1}
+.ch-nav-btn .nav-title{font-size:13px;font-weight:700;line-height:1.3;
+  max-width:120px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ch-nav-btn .nav-arrow{font-size:18px;line-height:1}
+.ch-nav-home{flex:0 0 auto;padding:10px 16px;border-left:1px solid #e8e0d4;
+  border-right:1px solid #e8e0d4}
+.ch-nav-home .nav-icon{font-size:20px}
+.ch-nav-home .nav-label{font-size:9px}
+#main{padding-bottom:100px}  /* clear fixed nav bar */
+
+/* ── MOBILE OVERRIDES ── */
+@media(max-width:768px){
+  :root{--sidebar-w:0px;--font-size:18px}
+  body{font-size:var(--font-size)}
+  #menu-toggle{display:flex}
+  #sidebar{
+    transform:translateX(-100%);transition:transform .3s ease;
+    width:280px;z-index:200}
+  #sidebar.open{transform:translateX(0)}
+  #sidebar-overlay.open{display:block}
+  #main{margin-left:0;padding:20px 18px 100px}
+  .chapter-title{font-size:28px !important}
+  .chapter-header{margin-bottom:40px;padding-bottom:28px}
+  .section-title{font-size:22px !important}
+  .cards-grid,.quadrant-grid{grid-template-columns:1fr !important}
+  .five-a{flex-direction:column !important}
+  .a-step{border-right:none !important;border-bottom:1px solid #e8e0d4}
+  .a-step:last-child{border-bottom:none}
+  p{margin-bottom:22px}
+  .callout,.info-box,.summary-box,.reflection-box{margin:20px 0}
+  #reading-mode-btn{bottom:80px;right:16px;padding:10px 16px;font-size:12px}
+  #chapter-nav .nav-title{display:none}
+  #chapter-nav .ch-nav-btn{padding:8px}
+}
+@media(min-width:769px){
+  #chapter-nav{left:var(--sidebar-w)}
+  #main{padding-bottom:90px}
+}
+@media(max-width:480px){
+  .chapter-title{font-size:24px !important}
+  .hero-title{font-size:32px}
+  .gen-card,.tech-card{padding:16px}
+}
+
+</style></head>
+<body>
+<button id="menu-toggle" aria-label="菜单">
+  <span></span><span></span><span></span>
+</button>
+<div id="sidebar-overlay"></div>
+<nav id="sidebar">
+  <div id="sidebar-header"><div class="book-title">营销 5.0</div><h2>第七章：新客户体验</h2></div>
+  <div id="progress-container"><div id="progress-label"><span>阅读进度</span><span id="progress-pct">0%</span></div><div id="progress-track"><div id="progress-fill"></div></div></div>
+  <div id="nav-sections"><div class="nav-item  active" data-target="s-intro"><div class="nav-dot"></div><span>开篇：日本机器人酒店的教训</span></div>
+<div class="nav-item" data-target="s-cx"><div class="nav-dot"></div><span>数字世界的客户体验（CX）</span></div>
+<div class="nav-item" data-target="s-5a"><div class="nav-dot"></div><span>追踪触点：5A模型</span></div>
+<div class="nav-item" data-target="s-human"><div class="nav-dot"></div><span>人机协作的新CX</span></div>
+<div class="nav-item" data-target="s-checklist"><div class="nav-dot"></div><span>下一代技术应用清单</span></div>
+<div class="nav-item" data-target="s-summary"><div class="nav-dot"></div><span>本章小结</span></div></div>
+  <div id="font-controls"><span>字体大小</span><button class="font-btn" onclick="changeFont(-2)">A−</button><button class="font-btn" onclick="changeFont(2)">A+</button></div>
+</nav>
+<main id="main">
+  <div class="chapter-header"><div class="chapter-label">第七章</div><h1 class="chapter-title">新客户体验</h1><div class="chapter-subtitle">机器很酷，但人类有温度</div></div>
+  
+<div class="section" id="s-intro">
+<h2 class="section-title">开篇：日本机器人酒店的教训</h2>
+<p>2015年，日本变なホテル（奇异酒店）开业，被吉尼斯世界纪录认定为全球首家机器人员工酒店。多语言前台机器人配备人脸识别，机械臂负责行李存取，机器人礼宾协助叫出租车，机器人小车送行李到房间……</p>
+<p>然而，机器人带来的问题比解决的还多：房间里的桌面机器人把打鼾声误认为查询指令，反复把客人从睡梦中叫醒。最终，酒店不得不<span class="hl-o">解雇了一半机器人</span>，回归人工服务。</p>
+<div class="callout">
+<div class="callout-label">核心教训</div>
+<p>这个案例揭示了全自动化的局限：<strong>机器人确实很酷，但人才有温度</strong>。在高度依赖个人互动的服务业，全机器触点并非最优解。人机结合才是客户体验的未来。</p>
+</div>
+<p>研究支持了这一观点：麦肯锡研究显示44%的全球顾客会先在线搜索再到店购买，23%会先到店体验再在线购买。这种混合旅程呼唤<span class="hl-b">全渠道CX：既高科技，又高人情味</span>。</p>
+</div>
+
+<div class="section" id="s-cx">
+<h2 class="section-title">数字世界的客户体验</h2>
+<p>CX（客户体验）并不是新概念。1998年Pine和Gilmore提出"体验经济"：商品和服务已高度同质化，溢价定价只能来自体验创新。公司必须像剧院一样，用货物为道具、服务为舞台，演绎令人难忘的体验。</p>
+<p>数字化使CX变得更加重要。互联网透明度让比较变得超级容易，商品化速度加快；与此同时，<span class="hl-y">客户在超级连接时代反而渴望真实的情感连接</span>。企业因此感到必须通过数字技术与客户互动并建立关系。</p>
+<p>但数字体验不能替代人性连接。即使数字界面越来越强大，人与人之间的互动仍然是许多客户最重视的体验要素。营销5.0的新CX，是<span class="hl-g">数字效率与人类温度的无缝融合</span>。</p>
+</div>
+
+<div class="section" id="s-5a">
+<h2 class="section-title">追踪触点：5A模型</h2>
+<p>在数字世界中映射客户旅程，科特勒团队提出了5A模型——取代传统漏斗模型，更好地反映数字时代客户的非线性决策路径：</p>
+<div class="five-a">
+<div class="a-step"><div class="a-num">1</div><div class="a-name">知晓</div><div class="a-desc">Aware<br/>客户第一次接触到品牌或产品</div></div>
+<div class="a-step"><div class="a-num">2</div><div class="a-name">吸引</div><div class="a-desc">Appeal<br/>客户被某些特性吸引，产生兴趣</div></div>
+<div class="a-step"><div class="a-num">3</div><div class="a-name">询问</div><div class="a-desc">Ask<br/>主动搜寻信息，在线下线上调研</div></div>
+<div class="a-step"><div class="a-num">4</div><div class="a-name">行动</div><div class="a-desc">Act<br/>购买或试用产品/服务</div></div>
+<div class="a-step"><div class="a-num">5</div><div class="a-name">倡导</div><div class="a-desc">Advocate<br/>成为品牌拥护者，主动向他人推荐</div></div>
+</div>
+<p>营销5.0的目标是在5A旅程的<span class="hl-b">每个触点</span>都运用合适的下一代技术，同时在需要人情味的关键时刻保留人际互动。</p>
+</div>
+
+<div class="section" id="s-human">
+<h2 class="section-title">人机协作的新CX</h2>
+<p>莫拉维克悖论告诉我们：机器擅长对人类困难的事情（如复杂计算），但在人类轻松完成的事情（如感知周围环境、建立情感连接）上却举步维艰。这决定了人机分工的基本逻辑。</p>
+<div class="cards-grid">
+<div class="card" style="border-top:3px solid #2a6bc8"><div class="card-icon">🤖</div><div class="card-label">机器的优势</div><div class="card-title">处理数据与规模</div><p>信息（数据）→ 知识（信息的汇总）→ 洞察（有意义的模式）——在这个层级，AI有绝对优势，能从海量数据中挖掘人类根本无法手动发现的规律。</p></div>
+<div class="card" style="border-top:3px solid #c8502a"><div class="card-icon">🧑</div><div class="card-label">人类的优势</div><div class="card-title">理解情境与智慧</div><p>智慧（判断力+经验+直觉）是人类独有的。资深营销人员凭借多年经验提炼的直觉和对人性的深刻理解，目前无法被任何AI完全复制。</p></div>
+</div>
+<p>因此，最佳实践是<span class="hl-y">人机协同的分层CX系统</span>：让AI处理高频、低复杂度的互动（信息查询、标准化服务、数据分析），让人类集中精力在高价值、需要情感共鸣的时刻（投诉处理、个性化咨询、关键成交）。</p>
+</div>
+
+<div class="section" id="s-checklist">
+<h2 class="section-title">下一代技术 × 新CX：应用清单</h2>
+<p>以下是企业在三个体验层级应用下一代技术的实践路径：</p>
+<ol class="numbered-list">
+<li><div><div class="list-item-title"><span class="hl-b">信息型体验</span>（让信息找到顾客）</div><p>大数据驱动的个性化推荐；预测性营销优化广告投放；NLP驱动的搜索和FAQ自动回复；社交媒体情绪监控实时调整传播策略。</p></div></li>
+<li><div><div class="list-item-title"><span class="hl-g">互动型体验</span>（让沟通更智能）</div><p>AI聊天机器人处理高频基础咨询；语音助手实现自然对话；视频银行/远程医疗等视频交互保留人情温度；上下文营销传感器在顾客进店瞬间推送个性化信息。</p></div></li>
+<li><div><div class="list-item-title"><span class="hl-o">沉浸型体验</span>（让体验难以忘怀）</div><p>AR/VR实现虚拟试用（Sephora试妆、IKEA家具预览）；实体店内室内导航；智能试衣间和RFID互动展示；数字与物理无缝融合的沉浸旅程。</p></div></li>
+</ol>
+</div>
+
+<div class="section" id="s-summary">
+<h2 class="section-title">本章小结</h2>
+<div class="summary-box">
+<div class="summary-title">核心要点</div>
+<p>日本机器人酒店的案例提醒我们：全自动化不是终点，人机协作才是新CX的核心。</p>
+<p>5A模型（知晓→吸引→询问→行动→倡导）是映射数字时代客户旅程的新框架。在旅程的每个阶段，都需要识别哪里应该用技术提升效率、哪里必须保留人情温度。</p>
+<p><strong>机器是酷的，但人类是温暖的。营销5.0的新CX，是两者在正确位置的最优组合。</strong></p>
+</div>
+<div class="reflection-box">
+<div class="reflection-title">💬 思考问题</div>
+<p>在你的客户旅程中，哪些触点可以用技术提升效率？哪些触点必须保留人工干预？</p>
+<p>你目前的CX在5A的哪个环节最薄弱？可以用哪种下一代技术来强化？</p>
+</div>
+</div>
+<nav id="chapter-nav"><a class="ch-nav-btn" href="ch6.html" title="第六章">
+          <div class="nav-arrow">←</div>
+          <div class="nav-label">上一章</div>
+          <div class="nav-title">下一代技术</div>
+        </a><a class="ch-nav-btn ch-nav-home" href="index.html" title="目录"><div class="nav-icon">☰</div><div class="nav-label">目录</div></a><a class="ch-nav-btn" href="ch8.html" title="第八章">
+          <div class="nav-arrow">→</div>
+          <div class="nav-label">下一章</div>
+          <div class="nav-title">数据驱动营销</div>
+        </a></nav>
+</main>
+<button id="reading-mode-btn" onclick="toggleFocus()">🎯 专注模式</button>
+<script>function updateProgress(){const d=document.body.scrollHeight-window.innerHeight,p=Math.round((window.scrollY/d)*100);document.getElementById('progress-fill').style.width=p+'%';document.getElementById('progress-pct').textContent=p+'%';document.querySelectorAll('.section').forEach(s=>{const r=s.getBoundingClientRect();if(r.top<=120&&r.bottom>120){document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));const ni=document.querySelector('[data-target="'+s.id+'"]');if(ni)ni.classList.add('active')}});}
+window.addEventListener('scroll',updateProgress);
+document.querySelectorAll('.nav-item').forEach(item=>{item.addEventListener('click',()=>{const t=document.getElementById(item.dataset.target);if(t)t.scrollIntoView({behavior:'smooth',block:'start'});});});
+let sz=20;function changeFont(d){sz=Math.max(16,Math.min(28,sz+d));document.documentElement.style.setProperty('--font-size',sz+'px');}
+let fm=false;function toggleFocus(){fm=!fm;document.body.classList.toggle('focus-mode',fm);document.getElementById('reading-mode-btn').textContent=fm?'✕ 退出专注':'🎯 专注模式';}
+// Hamburger menu
+const toggle = document.getElementById('menu-toggle');
+const sidebar = document.getElementById('sidebar');
+const overlay = document.getElementById('sidebar-overlay');
+if(toggle){
+  toggle.addEventListener('click',()=>{
+    const open = sidebar.classList.toggle('open');
+    overlay.classList.toggle('open', open);
+    toggle.classList.toggle('open', open);
+  });
+  overlay.addEventListener('click',()=>{
+    sidebar.classList.remove('open');
+    overlay.classList.remove('open');
+    toggle.classList.remove('open');
+  });
+  // Close sidebar when nav item clicked on mobile
+  document.querySelectorAll('.nav-item').forEach(item=>{
+    item.addEventListener('click',()=>{
+      if(window.innerWidth<=768){
+        sidebar.classList.remove('open');
+        overlay.classList.remove('open');
+        toggle.classList.remove('open');
+      }
+    });
+  });
+}
+
+</script>
+</body></html>

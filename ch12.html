@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>营销5.0 · 第十二章：敏捷营销</title>
+<link href="https://fonts.googleapis.com/css2?family=ZCOOL+XiaoWei&family=Noto+Serif+SC:wght@400;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>:root{--bg:#faf8f4;--text:#1a1814;--text-soft:#5a5550;--accent:#c8502a;--accent2:#2a6bc8;--accent3:#2a8c5a;--hl-y:#fff3b0;--hl-b:#d4eaff;--hl-g:#d4f5e2;--hl-o:#ffe0cc;--sidebar-w:260px;--reading-w:720px;--line-h:2.1;--font-size:20px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Noto Serif SC',Georgia,serif;background:var(--bg);color:var(--text);font-size:var(--font-size);line-height:var(--line-h)}
+#sidebar{position:fixed;left:0;top:0;bottom:0;width:var(--sidebar-w);background:#1a1814;color:#e8e4dc;display:flex;flex-direction:column;z-index:100;overflow:hidden}
+#sidebar-header{padding:28px 20px 20px;border-bottom:1px solid #333}
+.book-title{font-family:'Noto Sans SC',sans-serif;font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#c8502a;margin-bottom:8px}
+#sidebar-header h2{font-family:'ZCOOL XiaoWei',serif;font-size:15px;color:#f0ece4;line-height:1.5}
+#progress-container{padding:16px 20px 12px;border-bottom:1px solid #2a2824}
+#progress-label{font-family:'Noto Sans SC',sans-serif;font-size:11px;color:#888;margin-bottom:8px;display:flex;justify-content:space-between}
+#progress-track{height:4px;background:#333;border-radius:2px;overflow:hidden}
+#progress-fill{height:100%;background:linear-gradient(90deg,#c8502a,#e8783a);border-radius:2px;transition:width .3s;width:0%}
+#nav-sections{flex:1;overflow-y:auto;padding:12px 0}
+#nav-sections::-webkit-scrollbar{width:4px}#nav-sections::-webkit-scrollbar-thumb{background:#444;border-radius:2px}
+.nav-item{display:flex;align-items:center;gap:10px;padding:10px 20px;cursor:pointer;transition:all .2s;border-left:3px solid transparent;font-family:'Noto Sans SC',sans-serif;font-size:13px;color:#aaa;line-height:1.4}
+.nav-item:hover{background:#252220;color:#e8e4dc;border-left-color:#555}
+.nav-item.active{background:#2a2420;color:#f0ece4;border-left-color:#c8502a}
+.nav-dot{width:6px;height:6px;border-radius:50%;background:#444;flex-shrink:0;transition:background .2s}
+.nav-item.active .nav-dot,.nav-item:hover .nav-dot{background:#c8502a}
+#font-controls{padding:14px 20px;border-top:1px solid #2a2824;display:flex;align-items:center;gap:10px}
+#font-controls span{font-family:'Noto Sans SC',sans-serif;font-size:11px;color:#666;flex:1}
+.font-btn{background:#2a2824;border:none;color:#e8e4dc;width:30px;height:30px;border-radius:4px;cursor:pointer;font-size:16px;transition:background .2s}
+.font-btn:hover{background:#c8502a}
+#main{margin-left:var(--sidebar-w);min-height:100vh;padding:60px 60px 120px;max-width:calc(var(--sidebar-w) + var(--reading-w) + 120px)}
+.chapter-header{margin-bottom:64px;padding-bottom:40px;border-bottom:2px solid #e8e0d4}
+.chapter-label{font-family:'Noto Sans SC',sans-serif;font-size:12px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:#c8502a;margin-bottom:20px}
+.chapter-title{font-family:'ZCOOL XiaoWei',serif;font-size:42px;line-height:1.3;color:#1a1814;margin-bottom:12px}
+.chapter-subtitle{font-family:'Noto Sans SC',sans-serif;font-size:16px;color:#5a5550}
+.section{margin-bottom:56px;scroll-margin-top:40px}
+.section-title{font-family:'ZCOOL XiaoWei',serif;font-size:28px;color:#1a1814;margin-bottom:28px;padding-bottom:12px;border-bottom:1px solid #e0d8cc;line-height:1.4}
+.section-title::before{content:'';display:inline-block;width:5px;height:22px;background:#c8502a;border-radius:3px;margin-right:14px;vertical-align:middle;position:relative;top:-2px}
+p{margin-bottom:28px;max-width:var(--reading-w)}
+.hl-y{background:#fff3b0;padding:2px 5px;border-radius:3px}
+.hl-b{background:#d4eaff;padding:2px 5px;border-radius:3px}
+.hl-g{background:#d4f5e2;padding:2px 5px;border-radius:3px}
+.hl-o{background:#ffe0cc;padding:2px 5px;border-radius:3px}
+.callout{background:linear-gradient(135deg,#fff8f4,#fff2ea);border-left:4px solid #c8502a;border-radius:0 8px 8px 0;padding:20px 24px;margin:32px 0;max-width:var(--reading-w)}
+.callout-label{font-family:'Noto Sans SC',sans-serif;font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#c8502a;margin-bottom:10px}
+.callout p{margin-bottom:0;font-size:19px;line-height:1.9}
+.info-box{background:#f0f6ff;border:1px solid #c8dcf5;border-radius:8px;padding:20px 24px;margin:32px 0;max-width:var(--reading-w)}
+.info-box-title{font-family:'Noto Sans SC',sans-serif;font-size:13px;font-weight:700;color:#2a6bc8;margin-bottom:14px}
+.cards-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:var(--reading-w);margin:28px 0}
+.card{background:white;border:1px solid #e8e0d4;border-radius:10px;padding:20px;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.08)}
+.card-icon{font-size:26px;margin-bottom:10px}
+.card-label{font-family:'Noto Sans SC',sans-serif;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#5a5550;margin-bottom:5px}
+.card-title{font-family:'Noto Sans SC',sans-serif;font-size:16px;font-weight:700;color:#1a1814;margin-bottom:8px}
+.card p{font-size:14px;line-height:1.7;color:#5a5550;margin-bottom:0}
+.numbered-list{counter-reset:item;list-style:none;max-width:var(--reading-w);margin:0 0 28px}
+.numbered-list li{counter-increment:item;display:flex;gap:16px;margin-bottom:32px;align-items:flex-start}
+.numbered-list li::before{content:counter(item);font-family:'Noto Sans SC',sans-serif;font-size:14px;font-weight:700;background:#c8502a;color:white;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:4px}
+.numbered-list li>div{flex:1}
+.list-item-title{font-family:'Noto Sans SC',sans-serif;font-weight:700;font-size:18px;color:#1a1814;margin-bottom:10px;line-height:1.5}
+.tech-card{background:white;border:1px solid #e8e0d4;border-radius:10px;padding:22px;margin-bottom:18px;max-width:var(--reading-w);transition:transform .2s,box-shadow .2s}
+.tech-card:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.08)}
+.tech-card-header{display:flex;align-items:baseline;gap:12px;margin-bottom:12px}
+.tech-name{font-family:'Noto Sans SC',sans-serif;font-size:18px;font-weight:700;color:#1a1814}
+.tech-tag{font-family:'Noto Sans SC',sans-serif;font-size:11px;font-weight:700;background:#c8502a;color:white;padding:2px 8px;border-radius:20px;letter-spacing:.05em}
+.tech-card p{font-size:16px;line-height:1.8;color:#3a3630;margin-bottom:0}
+.quadrant-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:var(--reading-w);margin:28px 0}
+.quadrant{border-radius:10px;padding:20px;border:1px solid transparent}
+.q-origin{background:#fff0ee;border-color:#f0c4bc}
+.q-onward{background:#f0f6ff;border-color:#b8d4f5}
+.q-organic{background:#f0fff4;border-color:#b8e8c8}
+.q-omni{background:#f8f0ff;border-color:#d4b8f0}
+.q-label{font-family:'Noto Sans SC',sans-serif;font-size:11px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;margin-bottom:6px}
+.q-title{font-family:'Noto Sans SC',sans-serif;font-size:17px;font-weight:700;color:#1a1814;margin-bottom:10px}
+.quadrant p{font-size:14px;line-height:1.7;color:#3a3630;margin-bottom:0}
+.five-a{display:flex;gap:0;max-width:var(--reading-w);margin:28px 0;border-radius:10px;overflow:hidden;border:1px solid #e8e0d4}
+.a-step{flex:1;padding:16px 12px;text-align:center;border-right:1px solid #e8e0d4;background:white;transition:background .2s}
+.a-step:last-child{border-right:none}
+.a-step:hover{background:#fff8f4}
+.a-num{font-family:'Noto Sans SC',sans-serif;font-size:22px;font-weight:700;color:#c8502a;margin-bottom:4px}
+.a-name{font-family:'Noto Sans SC',sans-serif;font-size:13px;font-weight:700;color:#1a1814;margin-bottom:6px}
+.a-desc{font-size:12px;color:#5a5550;line-height:1.5}
+.summary-box{background:#1a1814;color:#f0ece4;border-radius:12px;padding:32px;max-width:var(--reading-w);margin:40px 0}
+.summary-title{font-family:'Noto Sans SC',sans-serif;font-size:12px;font-weight:700;letter-spacing:.25em;text-transform:uppercase;color:#c8502a;margin-bottom:16px}
+.summary-box p{color:#d8d4cc;margin-bottom:16px;font-size:18px}
+.summary-box p:last-child{margin-bottom:0}
+.reflection-box{background:#f5f0f8;border:1px solid #d8c8e8;border-radius:8px;padding:24px;max-width:var(--reading-w);margin:40px 0}
+.reflection-title{font-family:'Noto Sans SC',sans-serif;font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#6a4c93;margin-bottom:16px}
+.reflection-box p{color:#3a2a4a;margin-bottom:12px;font-size:18px}
+.reflection-box p:last-child{margin-bottom:0}
+#reading-mode-btn{position:fixed;bottom:30px;right:30px;background:#c8502a;color:white;border:none;border-radius:50px;padding:12px 20px;font-family:'Noto Sans SC',sans-serif;font-size:13px;font-weight:700;cursor:pointer;box-shadow:0 4px 20px rgba(200,80,42,.4);z-index:200;transition:all .2s}
+#reading-mode-btn:hover{transform:translateY(-2px)}
+body.focus-mode p:not(:hover){opacity:.3;transition:opacity .3s}
+body.focus-mode p:hover{opacity:1}
+/* mobile handled by responsive CSS above */#sidebar{display:none}#main{margin-left:0;padding:30px 24px 80px}.chapter-title{font-size:30px}.cards-grid,.quadrant-grid{grid-template-columns:1fr}.five-a{flex-direction:column}}
+/* ── MOBILE HAMBURGER ── */
+#menu-toggle{display:none;position:fixed;top:14px;left:14px;z-index:300;
+  background:#c8502a;border:none;border-radius:8px;width:40px;height:40px;
+  cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:5px}
+#menu-toggle span{display:block;width:20px;height:2px;background:#fff;border-radius:2px;
+  transition:transform .3s,opacity .3s}
+#menu-toggle.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+#menu-toggle.open span:nth-child(2){opacity:0}
+#menu-toggle.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+#sidebar-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:90}
+
+/* ── CHAPTER NAV BAR (bottom) ── */
+#chapter-nav{
+  position:fixed;bottom:0;left:0;right:0;
+  background:#fff;border-top:1px solid #e8e0d4;
+  display:flex;align-items:stretch;z-index:150;
+  box-shadow:0 -4px 20px rgba(0,0,0,.08)}
+.ch-nav-btn{
+  flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:10px 12px;text-decoration:none;color:#5a5550;
+  font-family:'Noto Sans SC',sans-serif;transition:background .2s;
+  border:none;background:transparent;cursor:pointer;gap:2px}
+.ch-nav-btn:hover,.ch-nav-btn:active{background:#fff8f4;color:#c8502a}
+.ch-nav-btn .nav-label{font-size:10px;letter-spacing:.08em;text-transform:uppercase;
+  color:#b0a89c;line-height:1}
+.ch-nav-btn .nav-title{font-size:13px;font-weight:700;line-height:1.3;
+  max-width:120px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ch-nav-btn .nav-arrow{font-size:18px;line-height:1}
+.ch-nav-home{flex:0 0 auto;padding:10px 16px;border-left:1px solid #e8e0d4;
+  border-right:1px solid #e8e0d4}
+.ch-nav-home .nav-icon{font-size:20px}
+.ch-nav-home .nav-label{font-size:9px}
+#main{padding-bottom:100px}  /* clear fixed nav bar */
+
+/* ── MOBILE OVERRIDES ── */
+@media(max-width:768px){
+  :root{--sidebar-w:0px;--font-size:18px}
+  body{font-size:var(--font-size)}
+  #menu-toggle{display:flex}
+  #sidebar{
+    transform:translateX(-100%);transition:transform .3s ease;
+    width:280px;z-index:200}
+  #sidebar.open{transform:translateX(0)}
+  #sidebar-overlay.open{display:block}
+  #main{margin-left:0;padding:20px 18px 100px}
+  .chapter-title{font-size:28px !important}
+  .chapter-header{margin-bottom:40px;padding-bottom:28px}
+  .section-title{font-size:22px !important}
+  .cards-grid,.quadrant-grid{grid-template-columns:1fr !important}
+  .five-a{flex-direction:column !important}
+  .a-step{border-right:none !important;border-bottom:1px solid #e8e0d4}
+  .a-step:last-child{border-bottom:none}
+  p{margin-bottom:22px}
+  .callout,.info-box,.summary-box,.reflection-box{margin:20px 0}
+  #reading-mode-btn{bottom:80px;right:16px;padding:10px 16px;font-size:12px}
+  #chapter-nav .nav-title{display:none}
+  #chapter-nav .ch-nav-btn{padding:8px}
+}
+@media(min-width:769px){
+  #chapter-nav{left:var(--sidebar-w)}
+  #main{padding-bottom:90px}
+}
+@media(max-width:480px){
+  .chapter-title{font-size:24px !important}
+  .hero-title{font-size:32px}
+  .gen-card,.tech-card{padding:16px}
+}
+
+</style></head>
+<body>
+<button id="menu-toggle" aria-label="菜单">
+  <span></span><span></span><span></span>
+</button>
+<div id="sidebar-overlay"></div>
+<nav id="sidebar">
+  <div id="sidebar-header"><div class="book-title">营销 5.0</div><h2>第十二章：敏捷营销</h2></div>
+  <div id="progress-container"><div id="progress-label"><span>阅读进度</span><span id="progress-pct">0%</span></div><div id="progress-track"><div id="progress-fill"></div></div></div>
+  <div id="nav-sections"><div class="nav-item  active" data-target="s-intro"><div class="nav-dot"></div><span>开篇：Zara的敏捷供应链</span></div>
+<div class="nav-item" data-target="s-why"><div class="nav-dot"></div><span>为什么需要敏捷营销？</span></div>
+<div class="nav-item" data-target="s-setup"><div class="nav-dot"></div><span>建立敏捷营销体系</span></div>
+<div class="nav-item" data-target="s-components"><div class="nav-dot"></div><span>五大核心组件</span></div>
+<div class="nav-item" data-target="s-summary"><div class="nav-dot"></div><span>本章小结</span></div></div>
+  <div id="font-controls"><span>字体大小</span><button class="font-btn" onclick="changeFont(-2)">A−</button><button class="font-btn" onclick="changeFont(2)">A+</button></div>
+</nav>
+<main id="main">
+  <div class="chapter-header"><div class="chapter-label">第十二章</div><h1 class="chapter-title">敏捷营销</h1><div class="chapter-subtitle">以规模化速度执行营销运营</div></div>
+  
+<div class="section" id="s-intro">
+<h2 class="section-title">开篇：Zara的敏捷供应链</h2>
+<p>Zara是过去十年最成功的快时尚品牌之一。与依赖较长季节周期的传统服装公司不同，Inditex（Zara母公司）每年推出逾1万种不同设计，从T台到门店只需<span class="hl-y">短短几周</span>。背后支撑这一速度的是极致敏捷的设计和供应链体系。</p>
+<p>Zara监测全球名人穿搭和时装秀趋势，用RFID实时分析每家门店每个SKU的销量。这些洞察指挥着去中心化的设计团队，采购与设计并行进行，产品以小批量生产（高库存周转，同时可以测试市场接受度后再扩产）。</p>
+<div class="callout">
+<div class="callout-label">什么是敏捷营销？</div>
+<p>实时分析、去中心化快速响应团队、灵活产品平台、并行流程、快速实验——这些是<strong>敏捷组织的标志</strong>。Zara用这套体系改变了人们买衣服的方式。敏捷营销是营销5.0实施的最后一块拼图——它让企业以<strong>符合市场速度的节奏</strong>执行所有其他营销5.0能力。</p>
+</div>
+</div>
+
+<div class="section" id="s-why">
+<h2 class="section-title">为什么需要敏捷营销？</h2>
+<p>在快节奏的数字世界，顾客偏好不断变化，产品生命周期持续缩短——不只是高科技行业，还蔓延到服装、消费品、消费电子和汽车。客户体验本身也有"到期日"：曾经令人惊叹的体验，一旦人人都有了，就失去了吸引力。</p>
+<p><span class="hl-b">永远在线的消费者要求永远在线的品牌</span>——一切按需，随时随地。正如Tom March所说的新WWW：无论什么（Whatever）、无论何时（Whenever）、无论何地（Wherever）。</p>
+<p>传统的预计划上市策略已经不再有效。在<span class="hl-o">VUCA（易变、不确定、复杂、模糊）</span>时代，大多数长期计划在里程碑到来之前就已经过时了。运营稳定性仍然重要，但必须与敏捷团队互补——后者成为新增长引擎的催化剂。</p>
+</div>
+
+<div class="section" id="s-setup">
+<h2 class="section-title">建立敏捷营销体系</h2>
+<p>敏捷营销需要一种传统大公司所缺乏的心态。初创公司天生就有敏捷特质，因为资源有限，必须快速行动。大企业的复杂架构和官僚体制是敏捷营销最大的敌人。</p>
+<p>大企业应该建立<span class="hl-y">独立的敏捷团队</span>，专门处理创新项目，同时维持稳健的核心运营。敏捷流程通常只用于专注于新增长引擎的创新项目——不是整个组织运转方式的改变，而是在主体之外开辟一支快速反应部队。</p>
+<p>敏捷营销的核心原则来自于软件开发的<span class="hl-b">Scrum方法</span>：短周期迭代、每日站会协调、快速学习循环、持续改进。这套方法论已被成功移植到营销领域——新CX设计、产品创新、营销活动创意和新业务开发都可以用敏捷方式管理。</p>
+</div>
+
+<div class="section" id="s-components">
+<h2 class="section-title">五大核心组件</h2>
+<ol class="numbered-list">
+<li><div><div class="list-item-title"><span class="hl-y">实时分析能力</span></div><p>敏捷营销的第一步是建立能实时捕获市场信号的分析能力。<strong>社交媒体监听</strong>工具过滤非结构化对话，提取关键词、新趋势、极端观点、品牌情绪、活动曝光度，并支持地理标签分析。同时，网站流量、电商购买、门店POS数据、RFID产品追踪——这些实时数据共同构成了敏捷团队的感知神经系统。</p></div></li>
+<li><div><div class="list-item-title"><span class="hl-b">去中心化敏捷团队</span></div><p>敏捷营销需要多个小团队同时处理不同任务。每个团队被分配到特定目标，有明确的时间节点——<strong>跨职能组成</strong>（产品开发+营销+技术），消除部门壁垒，让多元视角直接碰撞出创新。团队必须有去中心化的决策自主权——传统多层审批太慢，会让敏捷完全失效。高管的角色是监控进度、提供战略级反馈和指导，而非事事审批。</p></div></li>
+<li><div><div class="list-item-title"><span class="hl-g">灵活产品平台</span></div><p>敏捷团队速度快的原因：<strong>不是从零开始</strong>，而是在同一个"平台"（基础产品/代码/体验框架）上叠加不同的模块组合。一切——产品功能、软件组件、CX触点、创意设计——都被设计成模块化和分层的。汽车行业早已这样做：不同品牌的多款车型共享同一底盘平台，节省成本并标准化制造流程，同时提供不同的外观和配置。</p></div></li>
+<li><div><div class="list-item-title"><span class="hl-o">并行开发流程</span></div><p>传统"瀑布式"或"阶段门"流程是串行的——每一步完成后才进入下一步，发现错误为时已晚。敏捷营销用<strong>并行流程</strong>取代：设计、生产、商业案例同时推进。工作被分解成短里程碑的小工作流，潜在问题能早发现早修复。各工作流之间需要每日简短协调会议——确保对齐和兼容。</p></div></li>
+<li><div><div class="list-item-title"><span class="hl-b">快速实验</span></div><p>传统概念测试用假设性方案访谈消费者，偏差大且反馈迟。敏捷营销用<strong>MVP（最小可行产品）</strong>直接推向真实客户，在限定地理区域内测试，控制失败风险。实时分析让企业立刻量化市场接受度，在下一版本推出前立即获得学习。有时测试结果太差，团队必须做出<strong>关键的方向转变（Pivoting）</strong>——这种快速调整能力，是传统组织和敏捷组织的最大分野。</p></div></li>
+</ol>
+<div class="info-box">
+<div class="info-box-title">🌐 第六要素：拥抱开放创新</div>
+<p style="font-size:17px;line-height:1.9;color:#334;margin-bottom:0">敏捷不意味着一切都要自己做。开放创新（Henry Chesbrough提出）让企业接触全球的创意、解决方案和专业人才。谷歌开源TensorFlow；新加坡航空通过AppChallenge征集数字体验创新；宝洁的Connect+Develop平台管理与创新者和专利持有人的合作。关键挑战：让内部敏捷团队和外部创新伙伴协调一致、在分布式环境下高效协作。</p>
+</div>
+</div>
+
+<div class="section" id="s-summary">
+<h2 class="section-title">本章小结</h2>
+<div class="summary-box">
+<div class="summary-title">核心要点</div>
+<p>产品生命周期在各行业持续缩短，客户体验也有"到期日"。传统营销规划和项目管理模式已无法适应新常态。</p>
+<p>敏捷营销需要五大核心组件：实时分析能力、去中心化跨职能团队、灵活产品平台、并行开发流程和快速实验。加上开放创新，企业可以同时利用内外部资源加速创新。</p>
+<p><strong>敏捷营销是营销5.0的最后一块拼图。没有敏捷，数据驱动、预测性、上下文和增强型营销都只是能力；有了敏捷，这些能力才能真正以市场的速度落地执行。</strong></p>
+</div>
+<div class="reflection-box">
+<div class="reflection-title">💬 思考问题</div>
+<p>评估你的组织的敏捷程度。在你的组织中，实施敏捷营销的最大障碍是什么？</p>
+<p>有哪些营销项目可以用敏捷方式来设计和推进？套用五大组件，尝试制定一个敏捷营销工作表。</p>
+</div>
+</div>
+<nav id="chapter-nav"><a class="ch-nav-btn" href="ch11.html" title="第十一章">
+          <div class="nav-arrow">←</div>
+          <div class="nav-label">上一章</div>
+          <div class="nav-title">增强型营销</div>
+        </a><a class="ch-nav-btn ch-nav-home" href="index.html" title="目录"><div class="nav-icon">☰</div><div class="nav-label">目录</div></a><div class="ch-nav-btn" style="visibility:hidden"></div></nav>
+</main>
+<button id="reading-mode-btn" onclick="toggleFocus()">🎯 专注模式</button>
+<script>function updateProgress(){const d=document.body.scrollHeight-window.innerHeight,p=Math.round((window.scrollY/d)*100);document.getElementById('progress-fill').style.width=p+'%';document.getElementById('progress-pct').textContent=p+'%';document.querySelectorAll('.section').forEach(s=>{const r=s.getBoundingClientRect();if(r.top<=120&&r.bottom>120){document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));const ni=document.querySelector('[data-target="'+s.id+'"]');if(ni)ni.classList.add('active')}});}
+window.addEventListener('scroll',updateProgress);
+document.querySelectorAll('.nav-item').forEach(item=>{item.addEventListener('click',()=>{const t=document.getElementById(item.dataset.target);if(t)t.scrollIntoView({behavior:'smooth',block:'start'});});});
+let sz=20;function changeFont(d){sz=Math.max(16,Math.min(28,sz+d));document.documentElement.style.setProperty('--font-size',sz+'px');}
+let fm=false;function toggleFocus(){fm=!fm;document.body.classList.toggle('focus-mode',fm);document.getElementById('reading-mode-btn').textContent=fm?'✕ 退出专注':'🎯 专注模式';}
+// Hamburger menu
+const toggle = document.getElementById('menu-toggle');
+const sidebar = document.getElementById('sidebar');
+const overlay = document.getElementById('sidebar-overlay');
+if(toggle){
+  toggle.addEventListener('click',()=>{
+    const open = sidebar.classList.toggle('open');
+    overlay.classList.toggle('open', open);
+    toggle.classList.toggle('open', open);
+  });
+  overlay.addEventListener('click',()=>{
+    sidebar.classList.remove('open');
+    overlay.classList.remove('open');
+    toggle.classList.remove('open');
+  });
+  // Close sidebar when nav item clicked on mobile
+  document.querySelectorAll('.nav-item').forEach(item=>{
+    item.addEventListener('click',()=>{
+      if(window.innerWidth<=768){
+        sidebar.classList.remove('open');
+        overlay.classList.remove('open');
+        toggle.classList.remove('open');
+      }
+    });
+  });
+}
+
+</script>
+</body></html>

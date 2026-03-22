@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>营销5.0 · 第五章：数字化就绪的组织</title>
+<link href="https://fonts.googleapis.com/css2?family=ZCOOL+XiaoWei&family=Noto+Serif+SC:wght@400;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>:root{--bg:#faf8f4;--text:#1a1814;--text-soft:#5a5550;--accent:#c8502a;--accent2:#2a6bc8;--accent3:#2a8c5a;--hl-y:#fff3b0;--hl-b:#d4eaff;--hl-g:#d4f5e2;--hl-o:#ffe0cc;--sidebar-w:260px;--reading-w:720px;--line-h:2.1;--font-size:20px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Noto Serif SC',Georgia,serif;background:var(--bg);color:var(--text);font-size:var(--font-size);line-height:var(--line-h)}
+#sidebar{position:fixed;left:0;top:0;bottom:0;width:var(--sidebar-w);background:#1a1814;color:#e8e4dc;display:flex;flex-direction:column;z-index:100;overflow:hidden}
+#sidebar-header{padding:28px 20px 20px;border-bottom:1px solid #333}
+.book-title{font-family:'Noto Sans SC',sans-serif;font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#c8502a;margin-bottom:8px}
+#sidebar-header h2{font-family:'ZCOOL XiaoWei',serif;font-size:15px;color:#f0ece4;line-height:1.5}
+#progress-container{padding:16px 20px 12px;border-bottom:1px solid #2a2824}
+#progress-label{font-family:'Noto Sans SC',sans-serif;font-size:11px;color:#888;margin-bottom:8px;display:flex;justify-content:space-between}
+#progress-track{height:4px;background:#333;border-radius:2px;overflow:hidden}
+#progress-fill{height:100%;background:linear-gradient(90deg,#c8502a,#e8783a);border-radius:2px;transition:width .3s;width:0%}
+#nav-sections{flex:1;overflow-y:auto;padding:12px 0}
+#nav-sections::-webkit-scrollbar{width:4px}#nav-sections::-webkit-scrollbar-thumb{background:#444;border-radius:2px}
+.nav-item{display:flex;align-items:center;gap:10px;padding:10px 20px;cursor:pointer;transition:all .2s;border-left:3px solid transparent;font-family:'Noto Sans SC',sans-serif;font-size:13px;color:#aaa;line-height:1.4}
+.nav-item:hover{background:#252220;color:#e8e4dc;border-left-color:#555}
+.nav-item.active{background:#2a2420;color:#f0ece4;border-left-color:#c8502a}
+.nav-dot{width:6px;height:6px;border-radius:50%;background:#444;flex-shrink:0;transition:background .2s}
+.nav-item.active .nav-dot,.nav-item:hover .nav-dot{background:#c8502a}
+#font-controls{padding:14px 20px;border-top:1px solid #2a2824;display:flex;align-items:center;gap:10px}
+#font-controls span{font-family:'Noto Sans SC',sans-serif;font-size:11px;color:#666;flex:1}
+.font-btn{background:#2a2824;border:none;color:#e8e4dc;width:30px;height:30px;border-radius:4px;cursor:pointer;font-size:16px;transition:background .2s}
+.font-btn:hover{background:#c8502a}
+#main{margin-left:var(--sidebar-w);min-height:100vh;padding:60px 60px 120px;max-width:calc(var(--sidebar-w) + var(--reading-w) + 120px)}
+.chapter-header{margin-bottom:64px;padding-bottom:40px;border-bottom:2px solid #e8e0d4}
+.chapter-label{font-family:'Noto Sans SC',sans-serif;font-size:12px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:#c8502a;margin-bottom:20px}
+.chapter-title{font-family:'ZCOOL XiaoWei',serif;font-size:42px;line-height:1.3;color:#1a1814;margin-bottom:12px}
+.chapter-subtitle{font-family:'Noto Sans SC',sans-serif;font-size:16px;color:#5a5550}
+.section{margin-bottom:56px;scroll-margin-top:40px}
+.section-title{font-family:'ZCOOL XiaoWei',serif;font-size:28px;color:#1a1814;margin-bottom:28px;padding-bottom:12px;border-bottom:1px solid #e0d8cc;line-height:1.4}
+.section-title::before{content:'';display:inline-block;width:5px;height:22px;background:#c8502a;border-radius:3px;margin-right:14px;vertical-align:middle;position:relative;top:-2px}
+p{margin-bottom:28px;max-width:var(--reading-w)}
+.hl-y{background:#fff3b0;padding:2px 5px;border-radius:3px}
+.hl-b{background:#d4eaff;padding:2px 5px;border-radius:3px}
+.hl-g{background:#d4f5e2;padding:2px 5px;border-radius:3px}
+.hl-o{background:#ffe0cc;padding:2px 5px;border-radius:3px}
+.callout{background:linear-gradient(135deg,#fff8f4,#fff2ea);border-left:4px solid #c8502a;border-radius:0 8px 8px 0;padding:20px 24px;margin:32px 0;max-width:var(--reading-w)}
+.callout-label{font-family:'Noto Sans SC',sans-serif;font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#c8502a;margin-bottom:10px}
+.callout p{margin-bottom:0;font-size:19px;line-height:1.9}
+.info-box{background:#f0f6ff;border:1px solid #c8dcf5;border-radius:8px;padding:20px 24px;margin:32px 0;max-width:var(--reading-w)}
+.info-box-title{font-family:'Noto Sans SC',sans-serif;font-size:13px;font-weight:700;color:#2a6bc8;margin-bottom:14px}
+.cards-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:var(--reading-w);margin:28px 0}
+.card{background:white;border:1px solid #e8e0d4;border-radius:10px;padding:20px;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.08)}
+.card-icon{font-size:26px;margin-bottom:10px}
+.card-label{font-family:'Noto Sans SC',sans-serif;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#5a5550;margin-bottom:5px}
+.card-title{font-family:'Noto Sans SC',sans-serif;font-size:16px;font-weight:700;color:#1a1814;margin-bottom:8px}
+.card p{font-size:14px;line-height:1.7;color:#5a5550;margin-bottom:0}
+.numbered-list{counter-reset:item;list-style:none;max-width:var(--reading-w);margin:0 0 28px}
+.numbered-list li{counter-increment:item;display:flex;gap:16px;margin-bottom:32px;align-items:flex-start}
+.numbered-list li::before{content:counter(item);font-family:'Noto Sans SC',sans-serif;font-size:14px;font-weight:700;background:#c8502a;color:white;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:4px}
+.numbered-list li>div{flex:1}
+.list-item-title{font-family:'Noto Sans SC',sans-serif;font-weight:700;font-size:18px;color:#1a1814;margin-bottom:10px;line-height:1.5}
+.tech-card{background:white;border:1px solid #e8e0d4;border-radius:10px;padding:22px;margin-bottom:18px;max-width:var(--reading-w);transition:transform .2s,box-shadow .2s}
+.tech-card:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.08)}
+.tech-card-header{display:flex;align-items:baseline;gap:12px;margin-bottom:12px}
+.tech-name{font-family:'Noto Sans SC',sans-serif;font-size:18px;font-weight:700;color:#1a1814}
+.tech-tag{font-family:'Noto Sans SC',sans-serif;font-size:11px;font-weight:700;background:#c8502a;color:white;padding:2px 8px;border-radius:20px;letter-spacing:.05em}
+.tech-card p{font-size:16px;line-height:1.8;color:#3a3630;margin-bottom:0}
+.quadrant-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:var(--reading-w);margin:28px 0}
+.quadrant{border-radius:10px;padding:20px;border:1px solid transparent}
+.q-origin{background:#fff0ee;border-color:#f0c4bc}
+.q-onward{background:#f0f6ff;border-color:#b8d4f5}
+.q-organic{background:#f0fff4;border-color:#b8e8c8}
+.q-omni{background:#f8f0ff;border-color:#d4b8f0}
+.q-label{font-family:'Noto Sans SC',sans-serif;font-size:11px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;margin-bottom:6px}
+.q-title{font-family:'Noto Sans SC',sans-serif;font-size:17px;font-weight:700;color:#1a1814;margin-bottom:10px}
+.quadrant p{font-size:14px;line-height:1.7;color:#3a3630;margin-bottom:0}
+.five-a{display:flex;gap:0;max-width:var(--reading-w);margin:28px 0;border-radius:10px;overflow:hidden;border:1px solid #e8e0d4}
+.a-step{flex:1;padding:16px 12px;text-align:center;border-right:1px solid #e8e0d4;background:white;transition:background .2s}
+.a-step:last-child{border-right:none}
+.a-step:hover{background:#fff8f4}
+.a-num{font-family:'Noto Sans SC',sans-serif;font-size:22px;font-weight:700;color:#c8502a;margin-bottom:4px}
+.a-name{font-family:'Noto Sans SC',sans-serif;font-size:13px;font-weight:700;color:#1a1814;margin-bottom:6px}
+.a-desc{font-size:12px;color:#5a5550;line-height:1.5}
+.summary-box{background:#1a1814;color:#f0ece4;border-radius:12px;padding:32px;max-width:var(--reading-w);margin:40px 0}
+.summary-title{font-family:'Noto Sans SC',sans-serif;font-size:12px;font-weight:700;letter-spacing:.25em;text-transform:uppercase;color:#c8502a;margin-bottom:16px}
+.summary-box p{color:#d8d4cc;margin-bottom:16px;font-size:18px}
+.summary-box p:last-child{margin-bottom:0}
+.reflection-box{background:#f5f0f8;border:1px solid #d8c8e8;border-radius:8px;padding:24px;max-width:var(--reading-w);margin:40px 0}
+.reflection-title{font-family:'Noto Sans SC',sans-serif;font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#6a4c93;margin-bottom:16px}
+.reflection-box p{color:#3a2a4a;margin-bottom:12px;font-size:18px}
+.reflection-box p:last-child{margin-bottom:0}
+#reading-mode-btn{position:fixed;bottom:30px;right:30px;background:#c8502a;color:white;border:none;border-radius:50px;padding:12px 20px;font-family:'Noto Sans SC',sans-serif;font-size:13px;font-weight:700;cursor:pointer;box-shadow:0 4px 20px rgba(200,80,42,.4);z-index:200;transition:all .2s}
+#reading-mode-btn:hover{transform:translateY(-2px)}
+body.focus-mode p:not(:hover){opacity:.3;transition:opacity .3s}
+body.focus-mode p:hover{opacity:1}
+/* mobile handled by responsive CSS above */#sidebar{display:none}#main{margin-left:0;padding:30px 24px 80px}.chapter-title{font-size:30px}.cards-grid,.quadrant-grid{grid-template-columns:1fr}.five-a{flex-direction:column}}
+/* ── MOBILE HAMBURGER ── */
+#menu-toggle{display:none;position:fixed;top:14px;left:14px;z-index:300;
+  background:#c8502a;border:none;border-radius:8px;width:40px;height:40px;
+  cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:5px}
+#menu-toggle span{display:block;width:20px;height:2px;background:#fff;border-radius:2px;
+  transition:transform .3s,opacity .3s}
+#menu-toggle.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+#menu-toggle.open span:nth-child(2){opacity:0}
+#menu-toggle.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+#sidebar-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:90}
+
+/* ── CHAPTER NAV BAR (bottom) ── */
+#chapter-nav{
+  position:fixed;bottom:0;left:0;right:0;
+  background:#fff;border-top:1px solid #e8e0d4;
+  display:flex;align-items:stretch;z-index:150;
+  box-shadow:0 -4px 20px rgba(0,0,0,.08)}
+.ch-nav-btn{
+  flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:10px 12px;text-decoration:none;color:#5a5550;
+  font-family:'Noto Sans SC',sans-serif;transition:background .2s;
+  border:none;background:transparent;cursor:pointer;gap:2px}
+.ch-nav-btn:hover,.ch-nav-btn:active{background:#fff8f4;color:#c8502a}
+.ch-nav-btn .nav-label{font-size:10px;letter-spacing:.08em;text-transform:uppercase;
+  color:#b0a89c;line-height:1}
+.ch-nav-btn .nav-title{font-size:13px;font-weight:700;line-height:1.3;
+  max-width:120px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ch-nav-btn .nav-arrow{font-size:18px;line-height:1}
+.ch-nav-home{flex:0 0 auto;padding:10px 16px;border-left:1px solid #e8e0d4;
+  border-right:1px solid #e8e0d4}
+.ch-nav-home .nav-icon{font-size:20px}
+.ch-nav-home .nav-label{font-size:9px}
+#main{padding-bottom:100px}  /* clear fixed nav bar */
+
+/* ── MOBILE OVERRIDES ── */
+@media(max-width:768px){
+  :root{--sidebar-w:0px;--font-size:18px}
+  body{font-size:var(--font-size)}
+  #menu-toggle{display:flex}
+  #sidebar{
+    transform:translateX(-100%);transition:transform .3s ease;
+    width:280px;z-index:200}
+  #sidebar.open{transform:translateX(0)}
+  #sidebar-overlay.open{display:block}
+  #main{margin-left:0;padding:20px 18px 100px}
+  .chapter-title{font-size:28px !important}
+  .chapter-header{margin-bottom:40px;padding-bottom:28px}
+  .section-title{font-size:22px !important}
+  .cards-grid,.quadrant-grid{grid-template-columns:1fr !important}
+  .five-a{flex-direction:column !important}
+  .a-step{border-right:none !important;border-bottom:1px solid #e8e0d4}
+  .a-step:last-child{border-bottom:none}
+  p{margin-bottom:22px}
+  .callout,.info-box,.summary-box,.reflection-box{margin:20px 0}
+  #reading-mode-btn{bottom:80px;right:16px;padding:10px 16px;font-size:12px}
+  #chapter-nav .nav-title{display:none}
+  #chapter-nav .ch-nav-btn{padding:8px}
+}
+@media(min-width:769px){
+  #chapter-nav{left:var(--sidebar-w)}
+  #main{padding-bottom:90px}
+}
+@media(max-width:480px){
+  .chapter-title{font-size:24px !important}
+  .hero-title{font-size:32px}
+  .gen-card,.tech-card{padding:16px}
+}
+
+</style></head>
+<body>
+<button id="menu-toggle" aria-label="菜单">
+  <span></span><span></span><span></span>
+</button>
+<div id="sidebar-overlay"></div>
+<nav id="sidebar">
+  <div id="sidebar-header"><div class="book-title">营销 5.0</div><h2>第五章：数字化就绪的组织</h2></div>
+  <div id="progress-container"><div id="progress-label"><span>阅读进度</span><span id="progress-pct">0%</span></div><div id="progress-track"><div id="progress-fill"></div></div></div>
+  <div id="nav-sections"><div class="nav-item  active" data-target="s-intro"><div class="nav-dot"></div><span>开篇：百只猴子效应</span></div>
+<div class="nav-item" data-target="s-covid"><div class="nav-dot"></div><span>案例：新冠疫情——数字化加速器</span></div>
+<div class="nav-item" data-target="s-assessment"><div class="nav-dot"></div><span>数字化就绪度评估</span></div>
+<div class="nav-item" data-target="s-quadrants"><div class="nav-dot"></div><span>四大象限详解</span></div>
+<div class="nav-item" data-target="s-strategies"><div class="nav-dot"></div><span>三大数字化战略</span></div>
+<div class="nav-item" data-target="s-summary"><div class="nav-dot"></div><span>本章小结</span></div></div>
+  <div id="font-controls"><span>字体大小</span><button class="font-btn" onclick="changeFont(-2)">A−</button><button class="font-btn" onclick="changeFont(2)">A+</button></div>
+</nav>
+<main id="main">
+  <div class="chapter-header"><div class="chapter-label">第五章</div><h1 class="chapter-title">数字化就绪的组织</h1><div class="chapter-subtitle">一刀切行不通</div></div>
+  
+<div class="section" id="s-intro">
+<h2 class="section-title">开篇：百只猴子效应</h2>
+<p>1950年代，科学家在小岛上观察猴子。一只叫Imo的年轻猴子发现，把红薯在水里洗一下味道更好。她开始教给朋友和家人，慢慢传播。当大多数猴子都学会后，其余的也迅速接受了这个新习惯。这就是<span class="hl-y">百只猴子效应</span>：行为改变需要积累到临界质量才会扩散。</p>
+<p>数字化转型也是如此。Y世代和Z世代是历史上最大的消费市场，也是最大的劳动力群体，正在从内外两个方向推动数字技术进入主流。但要让数字生活方式成为真正的新常态，<span class="hl-b">改变必须足够大、分布足够均匀</span>，跨越代际和社会经济地位。</p>
+<div class="callout">
+<div class="callout-label">新冠疫情的影响</div>
+<p>新冠疫情成为意外的<strong>数字化加速器</strong>。封城和行动限制迫使市场和营销人都不得不适应全新的"无接触"数字现实——企业无法再拖延数字化转型了。</p>
+</div>
+</div>
+
+<div class="section" id="s-covid">
+<h2 class="section-title">案例：新冠疫情——数字化加速器</h2>
+<p>疫情期间，消费者开始高度依赖线上平台满足日常需求：<span class="hl-g">电商和外卖应用</span>、数字银行和无现金支付、Zoom视频会议、在线学习、视频流媒体、远程健康和健身……这些改变不只发生在危机期间，而是永久性地重塑了行为。</p>
+<p>各行各业被迫重新思考战略：餐饮业强化外卖，部分转型云厨房；旅游业引入机器人消毒；机场推出"停车到登机"全程无接触体验；公共交通推出按需微型运营；汽车品牌大力投入线上销售平台。</p>
+<div class="info-box">
+<div class="info-box-title">📊 疫情暴露了什么？</div>
+<p style="font-size:17px;line-height:1.9;color:#334;margin-bottom:0">危机揭示了各市场细分和行业的<strong>数字就绪度差异</strong>：数字原住民在限制条件下得以繁荣，数字移民则遭受重创。高度依赖物理互动的劳动密集型行业受损最大；业务流程本身高度数字化、组织精简的行业则表现更佳。亚马逊、微软、Netflix、Zoom、Salesforce都实现了高速增长。</p>
+</div>
+</div>
+
+<div class="section" id="s-assessment">
+<h2 class="section-title">数字化就绪度评估</h2>
+<p>不同的就绪度决定了要追求的数字化战略。评估必须同时考量<span class="hl-y">供给侧</span>（企业是否有能力数字化业务流程）和<span class="hl-b">需求侧</span>（市场是否准备好迁移到数字化触点）。两者构成一个矩阵，将企业定位在四个数字化就绪象限中。</p>
+<p>每家企业，即使在同一行业内，都可能处于不同的象限。因此每家企业都需要根据自身数字化能力和客户迁移意愿进行自我评估，符合大多数标准的企业才算真正准备好了数字化。</p>
+</div>
+
+<div class="section" id="s-quadrants">
+<h2 class="section-title">四大象限详解</h2>
+<div class="quadrant-grid">
+<div class="quadrant q-origin">
+<div class="q-label" style="color:#c8502a">象限一</div>
+<div class="q-title">⚓ 起点（Origin）</div>
+<p>疫情中受冲击最大。业务仍包含大量物理互动，难以消除或替代；同时客户也难以迁移到数字化。代表行业：<strong>酒店业、医疗健康</strong>。面临先有鸡还是先有蛋的两难困境。</p>
+</div>
+<div class="quadrant q-onward">
+<div class="q-label" style="color:#2a6bc8">象限二</div>
+<div class="q-title">➡️ 前进（Onward）</div>
+<p>已大量投入数字化建设，但难以推动客户迁移。数字生态系统到位，但大多数客户仍停留在惯性中。代表行业：<strong>零售业</strong>（沃尔玛、亚马逊已对接，但实体购物习惯依然主导）。</p>
+</div>
+<div class="quadrant q-organic">
+<div class="q-label" style="color:#2a8c5a">象限三</div>
+<div class="q-title">🌱 有机（Organic）</div>
+<p>客户准备迁移数字化，但企业自身能力尚未建立。客户成为主要驱动力。代表行业：<strong>汽车业</strong>（95%的购车者在线研究，但95%的实际购买仍在经销商完成）。</p>
+</div>
+<div class="quadrant q-omni">
+<div class="q-label" style="color:#6a4c93">象限四</div>
+<div class="q-title">🌐 全能（Omni）</div>
+<p>企业的终极目标。供需两侧都已就绪，疫情中受冲击最小甚至受益。代表行业：<strong>高科技、金融服务</strong>。这些企业将数字化视为DNA，疫情只是给了他们一个大大的推力。</p>
+</div>
+</div>
+</div>
+
+<div class="section" id="s-strategies">
+<h2 class="section-title">三大数字化战略</h2>
+<p>企业根据所处象限，需要执行不同的战略：</p>
+<p><strong>战略一：迁移客户到数字渠道</strong>（适合起点和前进象限）——通过正向激励（现金返还、折扣）或负向激励（线下渠道加收费用）推动数字迁移；识别并用数字化解决客户的痛点和低效问题；用视频银行、远程医疗等方式<span class="hl-y">重现所需的人际互动</span>。</p>
+<p><strong>战略二：建立数字化能力</strong>（适合起点和有机象限）——投资客户数据基础设施；重新工程化整个业务流程以适配数字现实；物联网连接物理资产，打造真正的全渠道体验；在组织层面招募数据科学家和UX设计师，<span class="hl-b">建立敏捷文化</span>，推动业务经理与数字人才的持续协作。</p>
+<p><strong>战略三：强化数字领导力</strong>（适合全能象限）——采用"下一代技术"（AI、NLP、IoT、AR/VR等）将数字体验提升到新层次；打造<span class="hl-g">无摩擦的全渠道客户旅程</span>；成为"数字优先品牌"，把数字化置于所有资源配置的核心。</p>
+<div class="callout">
+<div class="callout-label">关键提醒</div>
+<p>数字化没有放之四海而皆准的方案。<strong>每家企业都处于不同的数字化成熟阶段</strong>，第一步是评估客户群的数字化就绪度，第二步是自我评估组织能力，第三步才是制定并执行针对性战略。</p>
+</div>
+</div>
+
+<div class="section" id="s-summary">
+<h2 class="section-title">本章小结</h2>
+<div class="summary-box">
+<div class="summary-title">核心要点</div>
+<p>新冠疫情意外成为全球数字化加速器，让企业和市场都被迫适应数字现实。数字就绪的组织已经为接下来的变化做好了准备。</p>
+<p>数字化没有放之四海皆准的方案。不同行业和企业处于不同的数字化成熟阶段，需要评估客户就绪度和自身能力后，制定差异化的战略——客户迁移策略、数字化能力建设，或强化数字领导力。</p>
+<p><strong>一刀切行不通。先诊断，再开方。</strong></p>
+</div>
+<div class="reflection-box">
+<div class="reflection-title">💬 思考问题</div>
+<p>评估你的组织及客户的数字化就绪度。你处于哪个象限？</p>
+<p>你能如何提升组织的数字化就绪度？制定一个实施转型的计划。</p>
+</div>
+</div>
+<nav id="chapter-nav"><a class="ch-nav-btn" href="ch4.html" title="第四章">
+          <div class="nav-arrow">←</div>
+          <div class="nav-label">上一章</div>
+          <div class="nav-title">数字鸿沟</div>
+        </a><a class="ch-nav-btn ch-nav-home" href="index.html" title="目录"><div class="nav-icon">☰</div><div class="nav-label">目录</div></a><a class="ch-nav-btn" href="ch6.html" title="第六章">
+          <div class="nav-arrow">→</div>
+          <div class="nav-label">下一章</div>
+          <div class="nav-title">下一代技术</div>
+        </a></nav>
+</main>
+<button id="reading-mode-btn" onclick="toggleFocus()">🎯 专注模式</button>
+<script>function updateProgress(){const d=document.body.scrollHeight-window.innerHeight,p=Math.round((window.scrollY/d)*100);document.getElementById('progress-fill').style.width=p+'%';document.getElementById('progress-pct').textContent=p+'%';document.querySelectorAll('.section').forEach(s=>{const r=s.getBoundingClientRect();if(r.top<=120&&r.bottom>120){document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));const ni=document.querySelector('[data-target="'+s.id+'"]');if(ni)ni.classList.add('active')}});}
+window.addEventListener('scroll',updateProgress);
+document.querySelectorAll('.nav-item').forEach(item=>{item.addEventListener('click',()=>{const t=document.getElementById(item.dataset.target);if(t)t.scrollIntoView({behavior:'smooth',block:'start'});});});
+let sz=20;function changeFont(d){sz=Math.max(16,Math.min(28,sz+d));document.documentElement.style.setProperty('--font-size',sz+'px');}
+let fm=false;function toggleFocus(){fm=!fm;document.body.classList.toggle('focus-mode',fm);document.getElementById('reading-mode-btn').textContent=fm?'✕ 退出专注':'🎯 专注模式';}
+// Hamburger menu
+const toggle = document.getElementById('menu-toggle');
+const sidebar = document.getElementById('sidebar');
+const overlay = document.getElementById('sidebar-overlay');
+if(toggle){
+  toggle.addEventListener('click',()=>{
+    const open = sidebar.classList.toggle('open');
+    overlay.classList.toggle('open', open);
+    toggle.classList.toggle('open', open);
+  });
+  overlay.addEventListener('click',()=>{
+    sidebar.classList.remove('open');
+    overlay.classList.remove('open');
+    toggle.classList.remove('open');
+  });
+  // Close sidebar when nav item clicked on mobile
+  document.querySelectorAll('.nav-item').forEach(item=>{
+    item.addEventListener('click',()=>{
+      if(window.innerWidth<=768){
+        sidebar.classList.remove('open');
+        overlay.classList.remove('open');
+        toggle.classList.remove('open');
+      }
+    });
+  });
+}
+
+</script>
+</body></html>

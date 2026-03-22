@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>营销5.0 · 第六章：下一代技术</title>
+<link href="https://fonts.googleapis.com/css2?family=ZCOOL+XiaoWei&family=Noto+Serif+SC:wght@400;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>:root{--bg:#faf8f4;--text:#1a1814;--text-soft:#5a5550;--accent:#c8502a;--accent2:#2a6bc8;--accent3:#2a8c5a;--hl-y:#fff3b0;--hl-b:#d4eaff;--hl-g:#d4f5e2;--hl-o:#ffe0cc;--sidebar-w:260px;--reading-w:720px;--line-h:2.1;--font-size:20px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Noto Serif SC',Georgia,serif;background:var(--bg);color:var(--text);font-size:var(--font-size);line-height:var(--line-h)}
+#sidebar{position:fixed;left:0;top:0;bottom:0;width:var(--sidebar-w);background:#1a1814;color:#e8e4dc;display:flex;flex-direction:column;z-index:100;overflow:hidden}
+#sidebar-header{padding:28px 20px 20px;border-bottom:1px solid #333}
+.book-title{font-family:'Noto Sans SC',sans-serif;font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#c8502a;margin-bottom:8px}
+#sidebar-header h2{font-family:'ZCOOL XiaoWei',serif;font-size:15px;color:#f0ece4;line-height:1.5}
+#progress-container{padding:16px 20px 12px;border-bottom:1px solid #2a2824}
+#progress-label{font-family:'Noto Sans SC',sans-serif;font-size:11px;color:#888;margin-bottom:8px;display:flex;justify-content:space-between}
+#progress-track{height:4px;background:#333;border-radius:2px;overflow:hidden}
+#progress-fill{height:100%;background:linear-gradient(90deg,#c8502a,#e8783a);border-radius:2px;transition:width .3s;width:0%}
+#nav-sections{flex:1;overflow-y:auto;padding:12px 0}
+#nav-sections::-webkit-scrollbar{width:4px}#nav-sections::-webkit-scrollbar-thumb{background:#444;border-radius:2px}
+.nav-item{display:flex;align-items:center;gap:10px;padding:10px 20px;cursor:pointer;transition:all .2s;border-left:3px solid transparent;font-family:'Noto Sans SC',sans-serif;font-size:13px;color:#aaa;line-height:1.4}
+.nav-item:hover{background:#252220;color:#e8e4dc;border-left-color:#555}
+.nav-item.active{background:#2a2420;color:#f0ece4;border-left-color:#c8502a}
+.nav-dot{width:6px;height:6px;border-radius:50%;background:#444;flex-shrink:0;transition:background .2s}
+.nav-item.active .nav-dot,.nav-item:hover .nav-dot{background:#c8502a}
+#font-controls{padding:14px 20px;border-top:1px solid #2a2824;display:flex;align-items:center;gap:10px}
+#font-controls span{font-family:'Noto Sans SC',sans-serif;font-size:11px;color:#666;flex:1}
+.font-btn{background:#2a2824;border:none;color:#e8e4dc;width:30px;height:30px;border-radius:4px;cursor:pointer;font-size:16px;transition:background .2s}
+.font-btn:hover{background:#c8502a}
+#main{margin-left:var(--sidebar-w);min-height:100vh;padding:60px 60px 120px;max-width:calc(var(--sidebar-w) + var(--reading-w) + 120px)}
+.chapter-header{margin-bottom:64px;padding-bottom:40px;border-bottom:2px solid #e8e0d4}
+.chapter-label{font-family:'Noto Sans SC',sans-serif;font-size:12px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:#c8502a;margin-bottom:20px}
+.chapter-title{font-family:'ZCOOL XiaoWei',serif;font-size:42px;line-height:1.3;color:#1a1814;margin-bottom:12px}
+.chapter-subtitle{font-family:'Noto Sans SC',sans-serif;font-size:16px;color:#5a5550}
+.section{margin-bottom:56px;scroll-margin-top:40px}
+.section-title{font-family:'ZCOOL XiaoWei',serif;font-size:28px;color:#1a1814;margin-bottom:28px;padding-bottom:12px;border-bottom:1px solid #e0d8cc;line-height:1.4}
+.section-title::before{content:'';display:inline-block;width:5px;height:22px;background:#c8502a;border-radius:3px;margin-right:14px;vertical-align:middle;position:relative;top:-2px}
+p{margin-bottom:28px;max-width:var(--reading-w)}
+.hl-y{background:#fff3b0;padding:2px 5px;border-radius:3px}
+.hl-b{background:#d4eaff;padding:2px 5px;border-radius:3px}
+.hl-g{background:#d4f5e2;padding:2px 5px;border-radius:3px}
+.hl-o{background:#ffe0cc;padding:2px 5px;border-radius:3px}
+.callout{background:linear-gradient(135deg,#fff8f4,#fff2ea);border-left:4px solid #c8502a;border-radius:0 8px 8px 0;padding:20px 24px;margin:32px 0;max-width:var(--reading-w)}
+.callout-label{font-family:'Noto Sans SC',sans-serif;font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#c8502a;margin-bottom:10px}
+.callout p{margin-bottom:0;font-size:19px;line-height:1.9}
+.info-box{background:#f0f6ff;border:1px solid #c8dcf5;border-radius:8px;padding:20px 24px;margin:32px 0;max-width:var(--reading-w)}
+.info-box-title{font-family:'Noto Sans SC',sans-serif;font-size:13px;font-weight:700;color:#2a6bc8;margin-bottom:14px}
+.cards-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:var(--reading-w);margin:28px 0}
+.card{background:white;border:1px solid #e8e0d4;border-radius:10px;padding:20px;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.08)}
+.card-icon{font-size:26px;margin-bottom:10px}
+.card-label{font-family:'Noto Sans SC',sans-serif;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#5a5550;margin-bottom:5px}
+.card-title{font-family:'Noto Sans SC',sans-serif;font-size:16px;font-weight:700;color:#1a1814;margin-bottom:8px}
+.card p{font-size:14px;line-height:1.7;color:#5a5550;margin-bottom:0}
+.numbered-list{counter-reset:item;list-style:none;max-width:var(--reading-w);margin:0 0 28px}
+.numbered-list li{counter-increment:item;display:flex;gap:16px;margin-bottom:32px;align-items:flex-start}
+.numbered-list li::before{content:counter(item);font-family:'Noto Sans SC',sans-serif;font-size:14px;font-weight:700;background:#c8502a;color:white;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:4px}
+.numbered-list li>div{flex:1}
+.list-item-title{font-family:'Noto Sans SC',sans-serif;font-weight:700;font-size:18px;color:#1a1814;margin-bottom:10px;line-height:1.5}
+.tech-card{background:white;border:1px solid #e8e0d4;border-radius:10px;padding:22px;margin-bottom:18px;max-width:var(--reading-w);transition:transform .2s,box-shadow .2s}
+.tech-card:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.08)}
+.tech-card-header{display:flex;align-items:baseline;gap:12px;margin-bottom:12px}
+.tech-name{font-family:'Noto Sans SC',sans-serif;font-size:18px;font-weight:700;color:#1a1814}
+.tech-tag{font-family:'Noto Sans SC',sans-serif;font-size:11px;font-weight:700;background:#c8502a;color:white;padding:2px 8px;border-radius:20px;letter-spacing:.05em}
+.tech-card p{font-size:16px;line-height:1.8;color:#3a3630;margin-bottom:0}
+.quadrant-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:var(--reading-w);margin:28px 0}
+.quadrant{border-radius:10px;padding:20px;border:1px solid transparent}
+.q-origin{background:#fff0ee;border-color:#f0c4bc}
+.q-onward{background:#f0f6ff;border-color:#b8d4f5}
+.q-organic{background:#f0fff4;border-color:#b8e8c8}
+.q-omni{background:#f8f0ff;border-color:#d4b8f0}
+.q-label{font-family:'Noto Sans SC',sans-serif;font-size:11px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;margin-bottom:6px}
+.q-title{font-family:'Noto Sans SC',sans-serif;font-size:17px;font-weight:700;color:#1a1814;margin-bottom:10px}
+.quadrant p{font-size:14px;line-height:1.7;color:#3a3630;margin-bottom:0}
+.five-a{display:flex;gap:0;max-width:var(--reading-w);margin:28px 0;border-radius:10px;overflow:hidden;border:1px solid #e8e0d4}
+.a-step{flex:1;padding:16px 12px;text-align:center;border-right:1px solid #e8e0d4;background:white;transition:background .2s}
+.a-step:last-child{border-right:none}
+.a-step:hover{background:#fff8f4}
+.a-num{font-family:'Noto Sans SC',sans-serif;font-size:22px;font-weight:700;color:#c8502a;margin-bottom:4px}
+.a-name{font-family:'Noto Sans SC',sans-serif;font-size:13px;font-weight:700;color:#1a1814;margin-bottom:6px}
+.a-desc{font-size:12px;color:#5a5550;line-height:1.5}
+.summary-box{background:#1a1814;color:#f0ece4;border-radius:12px;padding:32px;max-width:var(--reading-w);margin:40px 0}
+.summary-title{font-family:'Noto Sans SC',sans-serif;font-size:12px;font-weight:700;letter-spacing:.25em;text-transform:uppercase;color:#c8502a;margin-bottom:16px}
+.summary-box p{color:#d8d4cc;margin-bottom:16px;font-size:18px}
+.summary-box p:last-child{margin-bottom:0}
+.reflection-box{background:#f5f0f8;border:1px solid #d8c8e8;border-radius:8px;padding:24px;max-width:var(--reading-w);margin:40px 0}
+.reflection-title{font-family:'Noto Sans SC',sans-serif;font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#6a4c93;margin-bottom:16px}
+.reflection-box p{color:#3a2a4a;margin-bottom:12px;font-size:18px}
+.reflection-box p:last-child{margin-bottom:0}
+#reading-mode-btn{position:fixed;bottom:30px;right:30px;background:#c8502a;color:white;border:none;border-radius:50px;padding:12px 20px;font-family:'Noto Sans SC',sans-serif;font-size:13px;font-weight:700;cursor:pointer;box-shadow:0 4px 20px rgba(200,80,42,.4);z-index:200;transition:all .2s}
+#reading-mode-btn:hover{transform:translateY(-2px)}
+body.focus-mode p:not(:hover){opacity:.3;transition:opacity .3s}
+body.focus-mode p:hover{opacity:1}
+/* mobile handled by responsive CSS above */#sidebar{display:none}#main{margin-left:0;padding:30px 24px 80px}.chapter-title{font-size:30px}.cards-grid,.quadrant-grid{grid-template-columns:1fr}.five-a{flex-direction:column}}
+/* ── MOBILE HAMBURGER ── */
+#menu-toggle{display:none;position:fixed;top:14px;left:14px;z-index:300;
+  background:#c8502a;border:none;border-radius:8px;width:40px;height:40px;
+  cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:5px}
+#menu-toggle span{display:block;width:20px;height:2px;background:#fff;border-radius:2px;
+  transition:transform .3s,opacity .3s}
+#menu-toggle.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+#menu-toggle.open span:nth-child(2){opacity:0}
+#menu-toggle.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+#sidebar-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:90}
+
+/* ── CHAPTER NAV BAR (bottom) ── */
+#chapter-nav{
+  position:fixed;bottom:0;left:0;right:0;
+  background:#fff;border-top:1px solid #e8e0d4;
+  display:flex;align-items:stretch;z-index:150;
+  box-shadow:0 -4px 20px rgba(0,0,0,.08)}
+.ch-nav-btn{
+  flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:10px 12px;text-decoration:none;color:#5a5550;
+  font-family:'Noto Sans SC',sans-serif;transition:background .2s;
+  border:none;background:transparent;cursor:pointer;gap:2px}
+.ch-nav-btn:hover,.ch-nav-btn:active{background:#fff8f4;color:#c8502a}
+.ch-nav-btn .nav-label{font-size:10px;letter-spacing:.08em;text-transform:uppercase;
+  color:#b0a89c;line-height:1}
+.ch-nav-btn .nav-title{font-size:13px;font-weight:700;line-height:1.3;
+  max-width:120px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ch-nav-btn .nav-arrow{font-size:18px;line-height:1}
+.ch-nav-home{flex:0 0 auto;padding:10px 16px;border-left:1px solid #e8e0d4;
+  border-right:1px solid #e8e0d4}
+.ch-nav-home .nav-icon{font-size:20px}
+.ch-nav-home .nav-label{font-size:9px}
+#main{padding-bottom:100px}  /* clear fixed nav bar */
+
+/* ── MOBILE OVERRIDES ── */
+@media(max-width:768px){
+  :root{--sidebar-w:0px;--font-size:18px}
+  body{font-size:var(--font-size)}
+  #menu-toggle{display:flex}
+  #sidebar{
+    transform:translateX(-100%);transition:transform .3s ease;
+    width:280px;z-index:200}
+  #sidebar.open{transform:translateX(0)}
+  #sidebar-overlay.open{display:block}
+  #main{margin-left:0;padding:20px 18px 100px}
+  .chapter-title{font-size:28px !important}
+  .chapter-header{margin-bottom:40px;padding-bottom:28px}
+  .section-title{font-size:22px !important}
+  .cards-grid,.quadrant-grid{grid-template-columns:1fr !important}
+  .five-a{flex-direction:column !important}
+  .a-step{border-right:none !important;border-bottom:1px solid #e8e0d4}
+  .a-step:last-child{border-bottom:none}
+  p{margin-bottom:22px}
+  .callout,.info-box,.summary-box,.reflection-box{margin:20px 0}
+  #reading-mode-btn{bottom:80px;right:16px;padding:10px 16px;font-size:12px}
+  #chapter-nav .nav-title{display:none}
+  #chapter-nav .ch-nav-btn{padding:8px}
+}
+@media(min-width:769px){
+  #chapter-nav{left:var(--sidebar-w)}
+  #main{padding-bottom:90px}
+}
+@media(max-width:480px){
+  .chapter-title{font-size:24px !important}
+  .hero-title{font-size:32px}
+  .gen-card,.tech-card{padding:16px}
+}
+
+</style></head>
+<body>
+<button id="menu-toggle" aria-label="菜单">
+  <span></span><span></span><span></span>
+</button>
+<div id="sidebar-overlay"></div>
+<nav id="sidebar">
+  <div id="sidebar-header"><div class="book-title">营销 5.0</div><h2>第六章：下一代技术</h2></div>
+  <div id="progress-container"><div id="progress-label"><span>阅读进度</span><span id="progress-pct">0%</span></div><div id="progress-track"><div id="progress-fill"></div></div></div>
+  <div id="nav-sections"><div class="nav-item  active" data-target="s-intro"><div class="nav-dot"></div><span>开篇：图灵与密码机</span></div>
+<div class="nav-item" data-target="s-enablers"><div class="nav-dot"></div><span>六大使能技术</span></div>
+<div class="nav-item" data-target="s-tech"><div class="nav-dot"></div><span>下一代技术全景</span></div>
+<div class="nav-item" data-target="s-summary"><div class="nav-dot"></div><span>本章小结</span></div></div>
+  <div id="font-controls"><span>字体大小</span><button class="font-btn" onclick="changeFont(-2)">A−</button><button class="font-btn" onclick="changeFont(2)">A+</button></div>
+</nav>
+<main id="main">
+  <div class="chapter-header"><div class="chapter-label">第六章</div><h1 class="chapter-title">下一代技术</h1><div class="chapter-subtitle">人类化技术的时代已经来临</div></div>
+  
+<div class="section" id="s-intro">
+<h2 class="section-title">开篇：图灵与密码机</h2>
+<p>二战期间，德军广泛使用Enigma机器加密军事通讯。一群科学家与时间赛跑，试图破解密码，其中一位是数学家<span class="hl-y">艾伦·图灵</span>——他被广泛认为是人工智能最早的思考者之一，其个人目标是创造一台能从经验中学习的机器，从而开创了机器学习的先河。</p>
+<p>类似于早期AI帮助盟军赢得二战，今天的下一代技术正在赋能企业做到以前不可能的事：<span class="hl-b">繁琐的重复任务可以自动化、远程技术突破地理限制、区块链增强数据安全、机器人减少高危环境的人力需求</span>——而最重要的是，让营销方式更具人文关怀。</p>
+<div class="callout">
+<div class="callout-label">为什么是"现在"？</div>
+<p>AI、NLP、机器人这些技术其实早在1950年代就已存在，人脸识别的研究从1960年代就开始了。它们在近年才真正腾飞，原因在于<strong>六大使能技术的成熟</strong>——它们在过去几年终于达到了让下一代技术得以大规模应用的临界点。</p>
+</div>
+</div>
+
+<div class="section" id="s-enablers">
+<h2 class="section-title">六大使能技术</h2>
+<div class="cards-grid">
+<div class="card"><div class="card-icon">💻</div><div class="card-label">使能技术一</div><div class="card-title">算力提升</div><p>GPU等高效处理器的指数级提升让AI得以运行。处理器越来越小、越来越省电，使AI可以嵌入边缘设备，实现实时响应（如自动驾驶和机器人）。</p></div>
+<div class="card"><div class="card-icon">🔓</div><div class="card-label">使能技术二</div><div class="card-title">开源软件</div><p>微软、谷歌、脸书、亚马逊、IBM开源了自己的AI研究和算法，让全球开发者社区能在此基础上快速改进。机器人、区块链、IoT也有类似的开源生态。</p></div>
+<div class="card"><div class="card-icon">🌐</div><div class="card-label">使能技术三</div><div class="card-title">互联网</div><p>光纤到户（FTTH）与5G无线技术的融合满足了日益增长的带宽需求。互联网是IoT和区块链的基础，也是AR/VR和语音助手等交互技术所依赖的低延迟网络。</p></div>
+<div class="card"><div class="card-icon">☁️</div><div class="card-label">使能技术四</div><div class="card-title">云计算</div><p>企业无需购买昂贵的硬件和软件即可运行复杂AI——只需按月订阅云服务。提供商定期更新基础设施，企业不用担心跟上技术迭代。亚马逊、微软、谷歌、阿里巴巴、IBM主导市场。</p></div>
+<div class="card"><div class="card-icon">📱</div><div class="card-label">使能技术五</div><div class="card-title">移动设备</div><p>高端智能手机算力已媲美PC，成为大多数人的首要计算和上网设备。移动设备赋能随时随地的客户体验，也是分布式AI应用的终端载体。</p></div>
+<div class="card"><div class="card-icon">📊</div><div class="card-label">使能技术六</div><div class="card-title">大数据</div><p>大量非结构化数据（社交媒体、IoT传感器、交易记录）成为AI的训练燃料。没有海量高质量数据，即便最强大的算法也无法学习。大数据是AI进化的粮食。</p></div>
+</div>
+</div>
+
+<div class="section" id="s-tech">
+<h2 class="section-title">下一代技术全景</h2>
+
+<div class="tech-card">
+<div class="tech-card-header"><div class="tech-name">🧠 人工智能（AI）</div><div class="tech-tag">核心技术</div></div>
+<p>AI是下一代技术的大脑。它能从非结构化数据中学习，发现人类无法察觉的隐藏模式。<span class="hl-y">机器学习</span>让计算机无需预设算法就能自主发现规律；<span class="hl-b">深度学习</span>通过神经网络处理复杂问题。AI目前被分为三类：监督式（有标注数据）、无监督式（自主发现模式）和强化学习（通过奖惩机制优化行为）。</p>
+</div>
+
+<div class="tech-card">
+<div class="tech-card-header"><div class="tech-name">💬 自然语言处理（NLP）</div><div class="tech-tag">语言理解</div></div>
+<p>NLP让机器能够理解和生成人类语言，是聊天机器人、语音助手、情绪分析和内容自动生成的基础。<span class="hl-g">语音识别</span>（语音转文字）和<span class="hl-o">自然语言生成</span>（文字生成语音/文本）是其两大核心方向。微软小冰、GPT系列、Google Assistant都是NLP的实际应用。</p>
+</div>
+
+<div class="tech-card">
+<div class="tech-card-header"><div class="tech-name">📡 传感器技术</div><div class="tech-tag">环境感知</div></div>
+<p>传感器赋予机器感知物理世界的能力——摄像头、麦克风、压力传感器、温度传感器、GPS……它们持续收集周围环境数据，是上下文营销（Contextual Marketing）的基础硬件。<span class="hl-b">信标（Beacon）</span>是零售中最常用的近场传感器，通过低功耗蓝牙与顾客手机通信。</p>
+</div>
+
+<div class="tech-card">
+<div class="tech-card-header"><div class="tech-name">🤖 机器人技术</div><div class="tech-tag">自动化执行</div></div>
+<p>机器人分为实体机器人（物理世界执行任务）和软件机器人（RPA，自动化数字流程）。制造业已广泛应用，零售和服务业也日益普及。<span class="hl-y">IBM Watson</span>、日本雀巢的AI咖啡服务机器人、希尔顿的机器人礼宾都是代表案例。</p>
+</div>
+
+<div class="tech-card">
+<div class="tech-card-header"><div class="tech-name">🥽 增强现实与虚拟现实（AR/VR）</div><div class="tech-tag">沉浸体验</div></div>
+<p>AR将数字信息叠加到物理世界（如Sephora的虚拟试妆、IKEA的家具摆放预览）；VR创造完全沉浸的虚拟环境（适合培训、展示和体验营销）。两者合称<span class="hl-b">混合现实（MR）</span>，正在革新产品展示和客户体验设计。</p>
+</div>
+
+<div class="tech-card">
+<div class="tech-card-header"><div class="tech-name">🌐 物联网（IoT）</div><div class="tech-tag">万物互联</div></div>
+<p>IoT连接物理设备与互联网，让它们能够互相通信，在无需人工介入的情况下远程自动管理。它是自动化的骨干，AI则是控制这些设备的大脑。<span class="hl-g">智能家居、智能零售、工业IoT</span>是三大主要应用场景。</p>
+</div>
+
+<div class="tech-card">
+<div class="tech-card-header"><div class="tech-name">🔗 区块链</div><div class="tech-tag">信任基础设施</div></div>
+<p>区块链是一种去中心化的分布式账本技术，记录不可篡改。它在金融服务（交易安全）、供应链（产品溯源）和数据隐私保护等领域有重要应用。它赋予了数字交易在没有中介机构参与的情况下建立信任的能力。</p>
+</div>
+
+<div class="info-box">
+<div class="info-box-title">💡 下一代技术组合才是关键</div>
+<p style="font-size:17px;line-height:1.9;color:#334;margin-bottom:0">这些技术的真正威力来自于<strong>组合使用</strong>：AI+NLP驱动聊天机器人；AI+传感器+IoT实现上下文营销；AR/VR+AI打造个性化沉浸体验；区块链+IoT建立可信数据生态系统。单一技术是功能，组合技术才是真正的营销5.0使能者。</p>
+</div>
+</div>
+
+<div class="section" id="s-summary">
+<h2 class="section-title">本章小结</h2>
+<div class="summary-box">
+<div class="summary-title">核心要点</div>
+<p>下一代技术大多早在几十年前就已存在，但六大使能技术——算力、开源软件、互联网、云计算、移动设备和大数据——的成熟让它们在近年终于大规模起飞。</p>
+<p>这些技术包括：AI、NLP、传感器技术、机器人、AR/VR、IoT和区块链。它们单独有用，但组合才能释放真正的营销5.0潜力。</p>
+<p><strong>下一代技术的目标：解放人类做我们最擅长的事——建立真正的人际连接——同时让机器处理一切可以自动化的工作。</strong></p>
+</div>
+<div class="reflection-box">
+<div class="reflection-title">💬 思考问题</div>
+<p>你的组织目前使用了哪些下一代技术？有哪些尚未探索的应用场景？</p>
+<p>哪种技术组合最适合你的行业和客户旅程？如何构建概念验证？</p>
+</div>
+</div>
+<nav id="chapter-nav"><a class="ch-nav-btn" href="ch5.html" title="第五章">
+          <div class="nav-arrow">←</div>
+          <div class="nav-label">上一章</div>
+          <div class="nav-title">数字化就绪的组织</div>
+        </a><a class="ch-nav-btn ch-nav-home" href="index.html" title="目录"><div class="nav-icon">☰</div><div class="nav-label">目录</div></a><a class="ch-nav-btn" href="ch7.html" title="第七章">
+          <div class="nav-arrow">→</div>
+          <div class="nav-label">下一章</div>
+          <div class="nav-title">新客户体验</div>
+        </a></nav>
+</main>
+<button id="reading-mode-btn" onclick="toggleFocus()">🎯 专注模式</button>
+<script>function updateProgress(){const d=document.body.scrollHeight-window.innerHeight,p=Math.round((window.scrollY/d)*100);document.getElementById('progress-fill').style.width=p+'%';document.getElementById('progress-pct').textContent=p+'%';document.querySelectorAll('.section').forEach(s=>{const r=s.getBoundingClientRect();if(r.top<=120&&r.bottom>120){document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));const ni=document.querySelector('[data-target="'+s.id+'"]');if(ni)ni.classList.add('active')}});}
+window.addEventListener('scroll',updateProgress);
+document.querySelectorAll('.nav-item').forEach(item=>{item.addEventListener('click',()=>{const t=document.getElementById(item.dataset.target);if(t)t.scrollIntoView({behavior:'smooth',block:'start'});});});
+let sz=20;function changeFont(d){sz=Math.max(16,Math.min(28,sz+d));document.documentElement.style.setProperty('--font-size',sz+'px');}
+let fm=false;function toggleFocus(){fm=!fm;document.body.classList.toggle('focus-mode',fm);document.getElementById('reading-mode-btn').textContent=fm?'✕ 退出专注':'🎯 专注模式';}
+// Hamburger menu
+const toggle = document.getElementById('menu-toggle');
+const sidebar = document.getElementById('sidebar');
+const overlay = document.getElementById('sidebar-overlay');
+if(toggle){
+  toggle.addEventListener('click',()=>{
+    const open = sidebar.classList.toggle('open');
+    overlay.classList.toggle('open', open);
+    toggle.classList.toggle('open', open);
+  });
+  overlay.addEventListener('click',()=>{
+    sidebar.classList.remove('open');
+    overlay.classList.remove('open');
+    toggle.classList.remove('open');
+  });
+  // Close sidebar when nav item clicked on mobile
+  document.querySelectorAll('.nav-item').forEach(item=>{
+    item.addEventListener('click',()=>{
+      if(window.innerWidth<=768){
+        sidebar.classList.remove('open');
+        overlay.classList.remove('open');
+        toggle.classList.remove('open');
+      }
+    });
+  });
+}
+
+</script>
+</body></html>

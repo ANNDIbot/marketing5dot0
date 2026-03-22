@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>营销5.0 · 第三章：贫富两极分化</title>
+<link href="https://fonts.googleapis.com/css2?family=ZCOOL+XiaoWei&family=Noto+Serif+SC:wght@400;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#faf8f4;--surface:#fff;--text:#1a1814;--text-soft:#5a5550;--accent:#c8502a;--accent2:#2a6bc8;--accent3:#2a8c5a;--hl-y:#fff3b0;--hl-b:#d4eaff;--hl-g:#d4f5e2;--hl-o:#ffe0cc;--sidebar-w:260px;--reading-w:720px;--line-h:2.1;--font-size:20px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Noto Serif SC',Georgia,serif;background:var(--bg);color:var(--text);font-size:var(--font-size);line-height:var(--line-h)}
+#sidebar{position:fixed;left:0;top:0;bottom:0;width:var(--sidebar-w);background:#1a1814;color:#e8e4dc;display:flex;flex-direction:column;z-index:100;overflow:hidden}
+#sidebar-header{padding:28px 20px 20px;border-bottom:1px solid #333}
+#sidebar-header .book-title{font-family:'Noto Sans SC',sans-serif;font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+#sidebar-header h2{font-family:'ZCOOL XiaoWei',serif;font-size:16px;color:#f0ece4;line-height:1.5}
+#progress-container{padding:16px 20px 12px;border-bottom:1px solid #2a2824}
+#progress-label{font-family:'Noto Sans SC',sans-serif;font-size:11px;color:#888;margin-bottom:8px;display:flex;justify-content:space-between}
+#progress-track{height:4px;background:#333;border-radius:2px;overflow:hidden}
+#progress-fill{height:100%;background:linear-gradient(90deg,var(--accent),#e8783a);border-radius:2px;transition:width .3s ease;width:0%}
+#nav-sections{flex:1;overflow-y:auto;padding:12px 0}
+#nav-sections::-webkit-scrollbar{width:4px}
+#nav-sections::-webkit-scrollbar-thumb{background:#444;border-radius:2px}
+.nav-item{display:flex;align-items:center;gap:10px;padding:10px 20px;cursor:pointer;transition:all .2s;border-left:3px solid transparent;font-family:'Noto Sans SC',sans-serif;font-size:13px;color:#aaa;line-height:1.4}
+.nav-item:hover{background:#252220;color:#e8e4dc;border-left-color:#555}
+.nav-item.active{background:#2a2420;color:#f0ece4;border-left-color:var(--accent)}
+.nav-dot{width:6px;height:6px;border-radius:50%;background:#444;flex-shrink:0;transition:background .2s}
+.nav-item.active .nav-dot,.nav-item:hover .nav-dot{background:var(--accent)}
+#font-controls{padding:14px 20px;border-top:1px solid #2a2824;display:flex;align-items:center;gap:10px}
+#font-controls span{font-family:'Noto Sans SC',sans-serif;font-size:11px;color:#666;flex:1}
+.font-btn{background:#2a2824;border:none;color:#e8e4dc;width:30px;height:30px;border-radius:4px;cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center;transition:background .2s}
+.font-btn:hover{background:var(--accent)}
+#main{margin-left:var(--sidebar-w);min-height:100vh;padding:60px 60px 120px;max-width:calc(var(--sidebar-w) + var(--reading-w) + 120px)}
+.chapter-header{margin-bottom:64px;padding-bottom:40px;border-bottom:2px solid #e8e0d4}
+.chapter-label{font-family:'Noto Sans SC',sans-serif;font-size:12px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--accent);margin-bottom:20px}
+.chapter-title{font-family:'ZCOOL XiaoWei',serif;font-size:42px;line-height:1.3;color:#1a1814;margin-bottom:12px}
+.chapter-subtitle{font-family:'Noto Sans SC',sans-serif;font-size:16px;color:var(--text-soft)}
+.section{margin-bottom:56px;scroll-margin-top:40px}
+.section-title{font-family:'ZCOOL XiaoWei',serif;font-size:28px;color:#1a1814;margin-bottom:28px;padding-bottom:12px;border-bottom:1px solid #e0d8cc;line-height:1.4}
+.section-title::before{content:'';display:inline-block;width:5px;height:22px;background:var(--accent);border-radius:3px;margin-right:14px;vertical-align:middle;position:relative;top:-2px}
+p{margin-bottom:28px;max-width:var(--reading-w)}
+.hl-y{background:var(--hl-y);padding:2px 5px;border-radius:3px}
+.hl-b{background:var(--hl-b);padding:2px 5px;border-radius:3px}
+.hl-g{background:var(--hl-g);padding:2px 5px;border-radius:3px}
+.hl-o{background:var(--hl-o);padding:2px 5px;border-radius:3px}
+.callout{background:linear-gradient(135deg,#fff8f4,#fff2ea);border-left:4px solid var(--accent);border-radius:0 8px 8px 0;padding:20px 24px;margin:32px 0;max-width:var(--reading-w)}
+.callout-label{font-family:'Noto Sans SC',sans-serif;font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
+.callout p{margin-bottom:0;font-size:19px;line-height:1.9}
+.info-box{background:#f0f6ff;border:1px solid #c8dcf5;border-radius:8px;padding:20px 24px;margin:32px 0;max-width:var(--reading-w)}
+.info-box-title{font-family:'Noto Sans SC',sans-serif;font-size:13px;font-weight:700;color:var(--accent2);margin-bottom:14px;letter-spacing:.05em}
+.cards-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:var(--reading-w);margin:28px 0}
+.card{background:white;border:1px solid #e8e0d4;border-radius:10px;padding:20px;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.08)}
+.card-icon{font-size:28px;margin-bottom:12px}
+.card-label{font-family:'Noto Sans SC',sans-serif;font-size:11px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--text-soft);margin-bottom:6px}
+.card-title{font-family:'Noto Sans SC',sans-serif;font-size:16px;font-weight:700;color:#1a1814;margin-bottom:8px}
+.card p{font-size:14px;line-height:1.7;color:var(--text-soft);margin-bottom:0}
+.summary-box{background:#1a1814;color:#f0ece4;border-radius:12px;padding:32px;max-width:var(--reading-w);margin:40px 0}
+.summary-title{font-family:'Noto Sans SC',sans-serif;font-size:12px;font-weight:700;letter-spacing:.25em;text-transform:uppercase;color:var(--accent);margin-bottom:16px}
+.summary-box p{color:#d8d4cc;margin-bottom:16px;font-size:18px}
+.summary-box p:last-child{margin-bottom:0}
+.reflection-box{background:#f5f0f8;border:1px solid #d8c8e8;border-radius:8px;padding:24px;max-width:var(--reading-w);margin:40px 0}
+.reflection-title{font-family:'Noto Sans SC',sans-serif;font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#6a4c93;margin-bottom:16px}
+.reflection-box p{color:#3a2a4a;margin-bottom:12px;font-size:18px}
+.reflection-box p:last-child{margin-bottom:0}
+#reading-mode-btn{position:fixed;bottom:30px;right:30px;background:var(--accent);color:white;border:none;border-radius:50px;padding:12px 20px;font-family:'Noto Sans SC',sans-serif;font-size:13px;font-weight:700;cursor:pointer;box-shadow:0 4px 20px rgba(200,80,42,.4);z-index:200;transition:all .2s}
+#reading-mode-btn:hover{transform:translateY(-2px);box-shadow:0 6px 24px rgba(200,80,42,.5)}
+body.focus-mode p:not(:hover){opacity:.3;transition:opacity .3s}
+body.focus-mode p:hover{opacity:1}
+/* mobile handled by responsive CSS above */#sidebar{display:none}#main{margin-left:0;padding:30px 24px 80px}.chapter-title{font-size:30px}.cards-grid{grid-template-columns:1fr}}
+
+/* ── MOBILE HAMBURGER ── */
+#menu-toggle{display:none;position:fixed;top:14px;left:14px;z-index:300;
+  background:#c8502a;border:none;border-radius:8px;width:40px;height:40px;
+  cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:5px}
+#menu-toggle span{display:block;width:20px;height:2px;background:#fff;border-radius:2px;
+  transition:transform .3s,opacity .3s}
+#menu-toggle.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+#menu-toggle.open span:nth-child(2){opacity:0}
+#menu-toggle.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+#sidebar-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:90}
+
+/* ── CHAPTER NAV BAR (bottom) ── */
+#chapter-nav{
+  position:fixed;bottom:0;left:0;right:0;
+  background:#fff;border-top:1px solid #e8e0d4;
+  display:flex;align-items:stretch;z-index:150;
+  box-shadow:0 -4px 20px rgba(0,0,0,.08)}
+.ch-nav-btn{
+  flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:10px 12px;text-decoration:none;color:#5a5550;
+  font-family:'Noto Sans SC',sans-serif;transition:background .2s;
+  border:none;background:transparent;cursor:pointer;gap:2px}
+.ch-nav-btn:hover,.ch-nav-btn:active{background:#fff8f4;color:#c8502a}
+.ch-nav-btn .nav-label{font-size:10px;letter-spacing:.08em;text-transform:uppercase;
+  color:#b0a89c;line-height:1}
+.ch-nav-btn .nav-title{font-size:13px;font-weight:700;line-height:1.3;
+  max-width:120px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ch-nav-btn .nav-arrow{font-size:18px;line-height:1}
+.ch-nav-home{flex:0 0 auto;padding:10px 16px;border-left:1px solid #e8e0d4;
+  border-right:1px solid #e8e0d4}
+.ch-nav-home .nav-icon{font-size:20px}
+.ch-nav-home .nav-label{font-size:9px}
+#main{padding-bottom:100px}  /* clear fixed nav bar */
+
+/* ── MOBILE OVERRIDES ── */
+@media(max-width:768px){
+  :root{--sidebar-w:0px;--font-size:18px}
+  body{font-size:var(--font-size)}
+  #menu-toggle{display:flex}
+  #sidebar{
+    transform:translateX(-100%);transition:transform .3s ease;
+    width:280px;z-index:200}
+  #sidebar.open{transform:translateX(0)}
+  #sidebar-overlay.open{display:block}
+  #main{margin-left:0;padding:20px 18px 100px}
+  .chapter-title{font-size:28px !important}
+  .chapter-header{margin-bottom:40px;padding-bottom:28px}
+  .section-title{font-size:22px !important}
+  .cards-grid,.quadrant-grid{grid-template-columns:1fr !important}
+  .five-a{flex-direction:column !important}
+  .a-step{border-right:none !important;border-bottom:1px solid #e8e0d4}
+  .a-step:last-child{border-bottom:none}
+  p{margin-bottom:22px}
+  .callout,.info-box,.summary-box,.reflection-box{margin:20px 0}
+  #reading-mode-btn{bottom:80px;right:16px;padding:10px 16px;font-size:12px}
+  #chapter-nav .nav-title{display:none}
+  #chapter-nav .ch-nav-btn{padding:8px}
+}
+@media(min-width:769px){
+  #chapter-nav{left:var(--sidebar-w)}
+  #main{padding-bottom:90px}
+}
+@media(max-width:480px){
+  .chapter-title{font-size:24px !important}
+  .hero-title{font-size:32px}
+  .gen-card,.tech-card{padding:16px}
+}
+
+</style>
+</head>
+<body>
+<button id="menu-toggle" aria-label="菜单">
+  <span></span><span></span><span></span>
+</button>
+<div id="sidebar-overlay"></div>
+<nav id="sidebar">
+  <div id="sidebar-header">
+    <div class="book-title">营销 5.0</div>
+    <h2>第三章：贫富两极分化</h2>
+  </div>
+  <div id="progress-container">
+    <div id="progress-label"><span>阅读进度</span><span id="progress-pct">0%</span></div>
+    <div id="progress-track"><div id="progress-fill"></div></div>
+  </div>
+  <div id="nav-sections">
+    <div class="nav-item active" data-target="s-intro"><div class="nav-dot"></div><span>开篇：电影《平台》的隐喻</span></div>
+    <div class="nav-item" data-target="s-polarized"><div class="nav-dot"></div><span>极化的社会</span></div>
+    <div class="nav-item" data-target="s-why"><div class="nav-dot"></div><span>为什么包容与可持续很重要</span></div>
+    <div class="nav-item" data-target="s-sdg"><div class="nav-dot"></div><span>与可持续发展目标对齐</span></div>
+    <div class="nav-item" data-target="s-summary"><div class="nav-dot"></div><span>本章小结</span></div>
+  </div>
+  <div id="font-controls">
+    <span>字体大小</span>
+    <button class="font-btn" onclick="changeFont(-2)">A−</button>
+    <button class="font-btn" onclick="changeFont(2)">A+</button>
+  </div>
+</nav>
+
+<main id="main">
+  <div class="chapter-header">
+    <div class="chapter-label">第三章</div>
+    <h1 class="chapter-title">贫富两极分化</h1>
+    <div class="chapter-subtitle">为社会创造包容与可持续</div>
+  </div>
+
+  <div class="section" id="s-intro">
+    <h2 class="section-title">开篇：电影《平台》的隐喻</h2>
+    <p>《平台》是一部反乌托邦惊悚片，背景是一座高耸的监狱塔楼。每天，一个满载美食的平台从最高层缓缓下降。顶层的人可以随意吃，留下剩余给下层——但由于贪婪，越往下食物越少，最终底层的人什么都得不到。</p>
+    <p>这部影片之所以广受好评，是因为它的象征意义引人共鸣：<span class="hl-y">顶层的人繁荣，底层的人受苦</span>，而大多数人似乎对弥合差距毫无兴趣。</p>
+    <div class="callout">
+      <div class="callout-label">核心隐喻</div>
+      <p>这部电影还折射出可持续发展的困境：当代人不断消耗资源，却不去想给后代留下什么。<strong>贫富差距扩大是人类最艰难的挑战之一，它使社会在方方面面极度极化。</strong></p>
+    </div>
+    <p>一些人认为技术可以拉平差距，但多年研究表明，<span class="hl-o">大多数技术解决方案依然昂贵</span>。没有适当干预，技术创新将偏向富人。在营销5.0中，提高技术的可及性和相关性至关重要。</p>
+  </div>
+
+  <div class="section" id="s-polarized">
+    <h2 class="section-title">极化的社会：四个维度</h2>
+    <p>过去几十年，企业创造了巨大财富，但分配极不平等，社会形态从正态分布变成了<span class="hl-b">M形</span>——大量人口聚集在上层和下层阶级，中间阶层正在消失。</p>
+
+    <div class="cards-grid">
+      <div class="card">
+        <div class="card-icon">💼</div>
+        <div class="card-label">维度一</div>
+        <div class="card-title">工作的极化</div>
+        <p>高管薪酬过去40年增长逾1000%，是普通员工薪资增长的近100倍。高价值职位和低价值职位都在增长，中间层正在消失。全球化和数字化加剧了发达国家的工作极化。</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🏛️</div>
+        <div class="card-label">维度二</div>
+        <div class="card-title">意识形态的极化</div>
+        <p>全球化催生了全球经济一体化的呼声，却未能创造平等经济体。人们开始站队，在开放与保护主义之间撕裂。身份政治兴起，社交媒体信息茧房和虚假信息加剧了分裂。</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🛍️</div>
+        <div class="card-label">维度三</div>
+        <div class="card-title">生活方式的极化</div>
+        <p>一端是极简主义运动（反消费、减少物质拥有）；另一端是消费主义盛行（展示奢靡生活，FOMO驱动消费，YOLO精神）。两端都有大量追随者，但中间正在消亡。</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">📊</div>
+        <div class="card-label">维度四</div>
+        <div class="card-title">市场的极化</div>
+        <p>市场正在两极化：顶端和底端增长，中间市场消失。这在食品零售、时尚、航空、汽车等几乎所有品类中都有体现。企业必须选择成本领导或体验溢价，中间路线越来越难走。</p>
+      </div>
+    </div>
+
+    <p>经济危机（尤其是新冠疫情）对低收入消费者消费有持久影响：他们发现低价产品质量已可接受，于是<span class="hl-g">永久性地向下迁移</span>了消费层级。而高收入消费者则更多向健康、wellness等<span class="hl-o">溢价产品</span>靠拢。</p>
+  </div>
+
+  <div class="section" id="s-why">
+    <h2 class="section-title">为什么包容与可持续很重要</h2>
+    <p>社会极化如果不加遏制，会带来<span class="hl-y">政治不稳定、社会动荡、经济崩溃</span>等重大风险。企业作为财富分配的部分责任方，市场期望它们通过更具包容性和可持续性的方式来修复这一问题。</p>
+
+    <div class="callout">
+      <div class="callout-label">商业逻辑</div>
+      <p>当数十亿未被服务的人口脱贫、接受教育、获得更好收入，全球市场就会大幅扩大——<strong>被忽视的群体成为新的增长来源</strong>。在更稳定的社会和可持续环境中，做生意的成本和风险也更低。</p>
+    </div>
+
+    <p>十年前，目的驱动型商业模式是一种新型差异化优势。今天，<span class="hl-b">人文中心主义已成为主流</span>。不具备更广泛视野、使命和价值观的品牌将没有参与竞争的资格。</p>
+
+    <p>企业内部也面临压力：Y世代员工是社会变革的长期倡导者，Z世代正进入职场，对社会与环境责任的内部要求不断升级。<span class="hl-g">多元包容的工作环境</span>已被BCG、麦肯锡等研究证明能提升企业生产力和财务表现。</p>
+
+    <p>企业价值观不能停留在口号层面。员工和消费者都能嗅出虚伪的承诺——它必须影响整个商业战略：从供应链、产品开发到分销和人力资源实践。</p>
+  </div>
+
+  <div class="section" id="s-sdg">
+    <h2 class="section-title">与可持续发展目标（SDG）对齐</h2>
+    <p>即便大多数企业都投入资源和企业社会责任，单打独斗的影响仍然不足。<span class="hl-y">协同行动</span>才能产生倍增效果。这正是联合国可持续发展目标发挥作用的地方。</p>
+    <div class="info-box">
+      <div class="info-box-title">🌍 什么是可持续发展目标（SDG）？</div>
+      <p style="font-size:17px;line-height:1.9;color:#334;margin-bottom:0">2015年，联合国193个成员国通过了<strong>2030议程</strong>，承诺实现17个可持续发展目标（SDG）。这些目标分为两大视角：<span class="hl-g">人道主义</span>（改善人类生活条件，提供基本需求、技能和平等机会）与<span class="hl-b">环境保护</span>（为后代保存可持续的地球家园）。它们同时推动财富创造和公平分配。</p>
+    </div>
+    <p>对企业来说，17个目标可能令人眼花缭乱。关键是找到自己能产生真实影响的领域：</p>
+    <p>医疗健康公司可以<span class="hl-y">推广健康生活方式</span>并向农村贫困人口提供可负担的诊断工具；金融服务公司可以<span class="hl-b">推动普惠金融</span>，同时支持可持续投资；制造企业可以采用<span class="hl-g">循环经济模式</span>（减少、再利用、循环利用）。</p>
+    <p>企业会很快发现包容性和可持续实践的直接好处：节能降耗减少运营成本，服务未被满足的市场开辟新增长点，<span class="hl-o">逆向创新</span>（先为发展中市场开发低成本方案，再推广到发达市场）也日益普遍。</p>
+  </div>
+
+  <div class="section" id="s-summary">
+    <h2 class="section-title">本章小结</h2>
+    <div class="summary-box">
+      <div class="summary-title">核心要点</div>
+      <p>社会正在从工作、意识形态、生活方式到市场的各个维度走向极端分化。根本原因是贫富差距持续扩大，中间阶层正在消失。</p>
+      <p>这一极化限制了企业的市场空间和增长机会。包容性和可持续营销——与联合国可持续发展目标对齐——通过更好地财富再分配来解决这一问题。</p>
+      <p><strong>企业必须将包容与可持续嵌入商业模式，用目的驱动的投资回馈社会。技术将在其中扮演关键角色，为每个人加速进步、开辟机会。</strong></p>
+    </div>
+    <div class="reflection-box">
+      <div class="reflection-title">💬 思考问题</div>
+      <p>你的组织是否已将人文中心主义的理念纳入愿景、使命和价值观中？是否包含了社会影响力？</p>
+      <p>思考如何通过将战略与可持续发展目标对齐来产生更大影响。17个目标中，哪些与你的业务最相关？</p>
+    </div>
+  </div>
+<nav id="chapter-nav"><a class="ch-nav-btn" href="ch2.html" title="第二章">
+          <div class="nav-arrow">←</div>
+          <div class="nav-label">上一章</div>
+          <div class="nav-title">代际鸿沟</div>
+        </a><a class="ch-nav-btn ch-nav-home" href="index.html" title="目录"><div class="nav-icon">☰</div><div class="nav-label">目录</div></a><a class="ch-nav-btn" href="ch4.html" title="第四章">
+          <div class="nav-arrow">→</div>
+          <div class="nav-label">下一章</div>
+          <div class="nav-title">数字鸿沟</div>
+        </a></nav>
+</main>
+
+<button id="reading-mode-btn" onclick="toggleFocus()">🎯 专注模式</button>
+<script>
+function updateProgress(){const d=document.body.scrollHeight-window.innerHeight,p=Math.round((window.scrollY/d)*100);document.getElementById('progress-fill').style.width=p+'%';document.getElementById('progress-pct').textContent=p+'%';document.querySelectorAll('.section').forEach(s=>{const r=s.getBoundingClientRect();if(r.top<=120&&r.bottom>120){document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));const ni=document.querySelector('[data-target="'+s.id+'"]');if(ni)ni.classList.add('active')}});}
+window.addEventListener('scroll',updateProgress);
+document.querySelectorAll('.nav-item').forEach(item=>{item.addEventListener('click',()=>{const t=document.getElementById(item.dataset.target);if(t)t.scrollIntoView({behavior:'smooth',block:'start'});});});
+let currentSize=20;function changeFont(d){currentSize=Math.max(16,Math.min(28,currentSize+d));document.documentElement.style.setProperty('--font-size',currentSize+'px');}
+let focusMode=false;function toggleFocus(){focusMode=!focusMode;document.body.classList.toggle('focus-mode',focusMode);document.getElementById('reading-mode-btn').textContent=focusMode?'✕ 退出专注':'🎯 专注模式';}
+
+// Hamburger menu
+const toggle = document.getElementById('menu-toggle');
+const sidebar = document.getElementById('sidebar');
+const overlay = document.getElementById('sidebar-overlay');
+if(toggle){
+  toggle.addEventListener('click',()=>{
+    const open = sidebar.classList.toggle('open');
+    overlay.classList.toggle('open', open);
+    toggle.classList.toggle('open', open);
+  });
+  overlay.addEventListener('click',()=>{
+    sidebar.classList.remove('open');
+    overlay.classList.remove('open');
+    toggle.classList.remove('open');
+  });
+  // Close sidebar when nav item clicked on mobile
+  document.querySelectorAll('.nav-item').forEach(item=>{
+    item.addEventListener('click',()=>{
+      if(window.innerWidth<=768){
+        sidebar.classList.remove('open');
+        overlay.classList.remove('open');
+        toggle.classList.remove('open');
+      }
+    });
+  });
+}
+
+</script>
+</body>
+</html>

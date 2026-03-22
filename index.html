@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>营销5.0 · 完整阅读版</title>
+<link href="https://fonts.googleapis.com/css2?family=ZCOOL+XiaoWei&family=Noto+Serif+SC:wght@400;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#faf8f4;--text:#1a1814;--accent:#c8502a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Noto Sans SC',sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+.hero{background:#1a1814;color:#f0ece4;padding:80px 60px 60px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-100px;right:-100px;width:500px;height:500px;border-radius:50%;background:rgba(200,80,42,.08);pointer-events:none}
+.hero-label{font-size:11px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--accent);margin-bottom:24px}
+.hero-title{font-family:'ZCOOL XiaoWei',serif;font-size:64px;line-height:1.15;color:#fff;margin-bottom:16px}
+.hero-sub{font-size:20px;color:#b0a89c;margin-bottom:40px;font-weight:400}
+.hero-authors{font-size:14px;color:#7a7268;letter-spacing:.05em}
+.hero-meta{display:flex;gap:32px;margin-top:32px}
+.hero-stat{text-align:center}
+.hero-stat .num{font-family:'ZCOOL XiaoWei',serif;font-size:32px;color:var(--accent)}
+.hero-stat .lbl{font-size:11px;color:#7a7268;letter-spacing:.1em;text-transform:uppercase;margin-top:4px}
+
+.container{max-width:1000px;margin:0 auto;padding:60px 40px 100px}
+.section-heading{font-family:'ZCOOL XiaoWei',serif;font-size:24px;color:#1a1814;margin-bottom:8px}
+.section-sub{font-size:14px;color:#7a7268;margin-bottom:36px}
+
+.part-label{font-size:11px;font-weight:700;letter-spacing:.25em;text-transform:uppercase;color:var(--accent);margin:48px 0 16px}
+.chapters-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;margin-bottom:8px}
+.ch-card{background:#fff;border:1px solid #e8e0d4;border-radius:12px;padding:24px 22px;text-decoration:none;color:inherit;display:block;transition:all .25s;position:relative;overflow:hidden}
+.ch-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .25s}
+.ch-card:hover{transform:translateY(-3px);box-shadow:0 12px 32px rgba(0,0,0,.1);border-color:#d8ccc0}
+.ch-card:hover::before{transform:scaleX(1)}
+.ch-num{font-size:11px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:#b0a89c;margin-bottom:8px}
+.ch-title{font-family:'ZCOOL XiaoWei',serif;font-size:20px;color:#1a1814;line-height:1.35;margin-bottom:8px}
+.ch-sub{font-size:13px;color:#7a7268;line-height:1.55}
+.ch-arrow{position:absolute;bottom:20px;right:20px;width:28px;height:28px;border-radius:50%;background:#f5f0ea;display:flex;align-items:center;justify-content:center;font-size:14px;color:var(--accent);transition:background .2s}
+.ch-card:hover .ch-arrow{background:var(--accent);color:#fff}
+
+.tips{background:#fff8f4;border:1px solid #f0d8c8;border-radius:12px;padding:28px 32px;margin-top:56px}
+.tips-title{font-family:'ZCOOL XiaoWei',serif;font-size:20px;color:#1a1814;margin-bottom:16px}
+.tips-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.tip{display:flex;gap:12px;align-items:flex-start}
+.tip-icon{font-size:22px;flex-shrink:0;margin-top:2px}
+.tip-text{font-size:14px;color:#5a5550;line-height:1.65}
+.tip-text strong{color:#1a1814;display:block;margin-bottom:3px}
+
+@media(max-width:700px){.hero{padding:50px 24px 40px}.hero-title{font-size:40px}.container{padding:40px 20px 60px}.chapters-grid{grid-template-columns:1fr}.tips-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-label">ADHD友好版 · 中文翻译</div>
+  <h1 class="hero-title">营销 5.0</h1>
+  <p class="hero-sub">科技为人类服务</p>
+  <p class="hero-authors">菲利普·科特勒 · 赫迈万·卡塔加亚 · 伊万·塞蒂亚万 著</p>
+  <div class="hero-meta">
+    <div class="hero-stat"><div class="num">12</div><div class="lbl">章节</div></div>
+    <div class="hero-stat"><div class="num">4</div><div class="lbl">部分</div></div>
+    <div class="hero-stat"><div class="num">∞</div><div class="lbl">超大字体</div></div>
+  </div>
+</div>
+
+<div class="container">
+  <div class="section-heading">选择章节开始阅读</div>
+  <p class="section-sub">每章均有左侧导航、阅读进度条、颜色高亮和专注模式。点击 A+ / A− 随时调整字体大小。</p>
+
+  <div class="part-label">第一部分 · 引言</div>
+  <div class="chapters-grid">
+    <a class="ch-card" href="ch1.html">
+      <div class="ch-num">第一章</div>
+      <div class="ch-title">欢迎来到营销5.0</div>
+      <div class="ch-sub">科技为人类服务——营销从1.0到5.0的演变，五大核心组成部分</div>
+      <div class="ch-arrow">→</div>
+    </a>
+  </div>
+
+  <div class="part-label">第二部分 · 营销人在数字世界面临的挑战</div>
+  <div class="chapters-grid">
+    <a class="ch-card" href="ch2.html">
+      <div class="ch-num">第二章</div>
+      <div class="ch-title">代际鸿沟</div>
+      <div class="ch-sub">向婴儿潮、X、Y、Z与Alpha世代营销——五代人同台，营销如何破局</div>
+      <div class="ch-arrow">→</div>
+    </a>
+    <a class="ch-card" href="ch3.html">
+      <div class="ch-num">第三章</div>
+      <div class="ch-title">贫富两极分化</div>
+      <div class="ch-sub">为社会创造包容与可持续——M形社会、SDG与企业社会责任</div>
+      <div class="ch-arrow">→</div>
+    </a>
+    <a class="ch-card" href="ch4.html">
+      <div class="ch-num">第四章</div>
+      <div class="ch-title">数字鸿沟</div>
+      <div class="ch-sub">让科技变得个性化、社交化与体验性——数字化的五大风险与五大承诺</div>
+      <div class="ch-arrow">→</div>
+    </a>
+  </div>
+
+  <div class="part-label">第三部分 · 科技赋能营销的新战略</div>
+  <div class="chapters-grid">
+    <a class="ch-card" href="ch5.html">
+      <div class="ch-num">第五章</div>
+      <div class="ch-title">数字化就绪的组织</div>
+      <div class="ch-sub">一刀切行不通——四象限就绪度评估与差异化数字化战略</div>
+      <div class="ch-arrow">→</div>
+    </a>
+    <a class="ch-card" href="ch6.html">
+      <div class="ch-num">第六章</div>
+      <div class="ch-title">下一代技术</div>
+      <div class="ch-sub">人类化技术的时代已来临——AI、NLP、IoT、AR/VR、区块链全景解读</div>
+      <div class="ch-arrow">→</div>
+    </a>
+    <a class="ch-card" href="ch7.html">
+      <div class="ch-num">第七章</div>
+      <div class="ch-title">新客户体验</div>
+      <div class="ch-sub">机器很酷，人类有温度——5A模型、人机协作与三级体验设计</div>
+      <div class="ch-arrow">→</div>
+    </a>
+  </div>
+
+  <div class="part-label">第四部分 · 营销科技的新战术</div>
+  <div class="chapters-grid">
+    <a class="ch-card" href="ch8.html">
+      <div class="ch-num">第八章</div>
+      <div class="ch-title">数据驱动营销</div>
+      <div class="ch-sub">构建数据生态系统——从细分到「一的细分」，CLV与动态画像</div>
+      <div class="ch-arrow">→</div>
+    </a>
+    <a class="ch-card" href="ch9.html">
+      <div class="ch-num">第九章</div>
+      <div class="ch-title">预测性营销</div>
+      <div class="ch-sub">用主动行动预判市场——Moneyball思维、三大预测模型与NBA行动计划</div>
+      <div class="ch-arrow">→</div>
+    </a>
+    <a class="ch-card" href="ch10.html">
+      <div class="ch-num">第十章</div>
+      <div class="ch-title">上下文营销</div>
+      <div class="ch-sub">个性化感知与响应——智能传感基础设施与三级沉浸体验</div>
+      <div class="ch-arrow">→</div>
+    </a>
+    <a class="ch-card" href="ch11.html">
+      <div class="ch-num">第十一章</div>
+      <div class="ch-title">增强型营销</div>
+      <div class="ch-sub">科技赋能的人性互动——分层销售与服务界面，赋能一线员工</div>
+      <div class="ch-arrow">→</div>
+    </a>
+    <a class="ch-card" href="ch12.html">
+      <div class="ch-num">第十二章</div>
+      <div class="ch-title">敏捷营销</div>
+      <div class="ch-sub">以规模化速度执行——实时分析、MVP实验、并行流程与开放创新</div>
+      <div class="ch-arrow">→</div>
+    </a>
+  </div>
+
+  <div class="tips">
+    <div class="tips-title">🧠 ADHD友好阅读提示</div>
+    <div class="tips-grid">
+      <div class="tip"><div class="tip-icon">🎯</div><div class="tip-text"><strong>专注模式</strong>点击右下角「专注模式」按钮，其他段落变淡，只有你悬停的段落清晰——帮助集中注意力。</div></div>
+      <div class="tip"><div class="tip-icon">📍</div><div class="tip-text"><strong>进度条</strong>左侧实时显示当前在哪个小节，底部显示整章阅读进度百分比，随时知道自己在哪里。</div></div>
+      <div class="tip"><div class="tip-icon">🎨</div><div class="tip-text"><strong>颜色高亮</strong>黄色=核心概念，蓝色=对比信息，绿色=正面结果，橙色=重要数据——不同颜色帮助区分信息类型。</div></div>
+      <div class="tip"><div class="tip-icon">🔡</div><div class="tip-text"><strong>字体调节</strong>点击左侧 A− / A+ 按钮，字体从16px到28px自由调节，找到你最舒适的阅读大小。</div></div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
+<style>
+@media(max-width:600px){
+  .hero{padding:40px 20px 32px}
+  .hero-title{font-size:36px}
+  .container{padding:32px 16px 80px}
+  .chapters-grid{grid-template-columns:1fr}
+  .tips-grid{grid-template-columns:1fr}
+  .ch-card{padding:18px 16px}
+}
+</style>
